@@ -3,7 +3,7 @@
 find_repo_root <- function(start = getwd()) {
   path <- normalizePath(start, winslash = "/", mustWork = TRUE)
   repeat {
-    if (dir.exists(file.path(path, ".git"))) return(path)
+    if (file.exists(file.path(path, ".git"))) return(path)   # folder, or file in a git worktree
     parent <- dirname(path)
     if (identical(parent, path)) stop("Could not find the repository root above ", start)
     path <- parent

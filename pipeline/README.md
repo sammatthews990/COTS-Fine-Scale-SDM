@@ -1040,6 +1040,39 @@ Rscript pipeline/scripts/37_site_ranking_density_v2_2027.R # density-aware v2 pr
 Rscript pipeline/scripts/07_build_report_figures.R      # last: uses outputs of 06-21
 ```
 
+Season update (not part of the delivered run; see "Season update" below):
+
+```powershell
+Rscript pipeline/scripts/38_prepare_season_update.R    # rebuild dive and tow inputs from the newer workbook (~1 min)
+# point assessment_dives, manta_tows, footprint_links at 38's outputs and set evidence_end, then:
+# 20 -> 20b -> 33 -> 34 -> 36 -> 37 -> 21
+Rscript pipeline/scripts/39_field_trial_comparison.R   # delivered vs updated classes on the 2026 field-trial reefs, regional KMZ
+```
+
+### Season update (38-39, 21 December 2026)
+
+`38_prepare_season_update.R` rebuilds the three dive and tow inputs of the
+cull-site ranking (`assessment_dives`, `manta_tows`, `footprint_links`) from a
+newer program workbook (`season_workbook`: AIMS export to 11 October 2026)
+with `R/season_update.R`, which repeats the upstream code that built the
+frozen inputs. Run on the frozen 29 May export it reproduces all three
+exactly (49,130 dives; 214,319 tows with identical evidence classes and
+endpoints to 0 m). Tow ids are `<workbook>||<row>`, so they never match
+across exports: rebuild, do not append. The products are rerun with the
+rebuilt inputs pinned and `evidence_end` at the last record; the fitted
+models and class cut-offs refit on the longer record, as in a normal season
+rerun. 33 skips its manta-model section on rebuilt inputs, because
+`manta_tow_predictors.rds` (17) indexes the frozen tow table by row.
+`39_field_trial_comparison.R` scores the delivered classes (copied to
+`outputs/site_ranking/delivered_20260531/`) on the dives and tows after
+31 May on the 2026 field-trial reefs (strictly forward), compares old and new
+classes, and writes a light KMZ of the region. Branch
+`update/2026-10-evidence` holds the run.
+
+Fixed with it: 33 had two statements joined on one line (line 217) since the
+10 November reorganisation and did not parse; `find_repo_root()` now accepts
+a git worktree (`.git` is a file there).
+
 The three `03` fits are independent and can run in parallel (each uses 4
 cores; about 50 minutes each). `03 --smoke=1` runs a seconds-long pipeline
 test whose outputs are tagged `_SMOKE` and never feed a layer. `04` caches each

@@ -285,6 +285,17 @@ final_config <- function(final_dir) {
         path = file.path(data_root, "raw/cull_manta/260529-COTS-Manta-Cull-RHIS-Lawrence-CSIRO.xlsx.zip"),
         sha256 = "784d75d960b0874731e5ecd0d1ea34b0bb7b31dc872f6f8f7cdfa35d903013a4"
       ),
+      # Season update (38): the newer program workbook, 22 Feb 2002 - 11 Oct
+      # 2026 (AIMS export, placed in the store 26 October 2026). Same sheets
+      # and columns as the frozen CSIRO export. 38 rebuilds the dive and tow
+      # inputs from it; to run 20-39 on them, point assessment_dives,
+      # manta_tows and footprint_links at 38's outputs (keeping the frozen
+      # entries as *_frozen_20260529) and set site_ranking$evidence_end, as on
+      # branch update/2026-10-evidence.
+      season_workbook = list(
+        path = file.path(data_root, "raw/cull_manta/2026-COTS-Cull-Manta-RHIS-AIMS-Matthews.xlsx"),
+        sha256 = "8452083eb8154630d5d3a1324a20b6c78f04318f2d81fb789b54fed4ae5f344a"
+      ),
       manta_workbook = list(
         path = file.path(final_dir, "cache/unpacked/manta_workbook/260529-COTS-Manta-Cull-RHIS-Lawrence-CSIRO.xlsx"),
         sha256 = "950f5296f6bf206bb95e16fe0e5fa391bfa8f6cf4065988ecc9d022164109b04"
@@ -380,6 +391,13 @@ final_config <- function(final_dir) {
       # seasons, so reefs with fewer COTS get fewer A-C sites.
       density_calibration_years = c(2019L, 2026L),
       density_forecast_lag = 1L        # forecast for T - 1 informs season T
+    ),
+
+    # Season update (38-39). tag names the rebuilt inputs and products;
+    # frozen_end is the evidence end of the delivered 2027 products.
+    season_update = list(
+      tag = "20261011",
+      frozen_end = as.Date("2026-05-31")
     ),
 
     figures = list(
