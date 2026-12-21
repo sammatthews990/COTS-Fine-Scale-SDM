@@ -21,6 +21,11 @@ final_config <- function(final_dir) {
   # extracts here, keeping ADRIA-relative paths.
   adria_dir <- file.path(final_dir, "cache", "adria")
   outputs <- file.path(final_dir, "outputs")
+  # Season update in use (38): names the rebuilt dive and tow inputs. Each
+  # update: new workbook -> season_workbook, new tag, 38, re-pin the three
+  # checksums below, set site_ranking$evidence_end (README "Updating the
+  # rankings with new data").
+  season_tag <- "20261011"
   list(
     repo_root = repo_root,
     final_dir = final_dir,
@@ -125,7 +130,13 @@ final_config <- function(final_dir) {
         path = file.path(data_root, "frozen/prepared/annual_rank_predictions.rds"),
         sha256 = "564c403e16b22f8f09d1297c2359c704cb0d9acad6f97891529fdf014f912caa"
       ),
+      # Current season update (38, tag below): rebuilt from season_workbook.
+      # The frozen 29 May input stays pinned as assessment_dives_frozen_20260529.
       assessment_dives = list(
+        path = file.path(final_dir, "cache/season_update", paste0("cull_observations_", season_tag, ".rds")),
+        sha256 = "fc8176c14f358f990c4e4a779903c5bfa2c58dade0e0d40139f2625e568deef5"
+      ),
+      assessment_dives_frozen_20260529 = list(
         path = file.path(data_root, "frozen/prepared/cull_observations_clean.rds"),
         sha256 = "995a566f09559b507cf1f2dd7e0d95a034692e48a87ff9403b4bb1332e718767"
       ),
@@ -275,7 +286,13 @@ final_config <- function(final_dir) {
       ),
       # Manta tows (evidence class, active reef-year) and their 120 m footprint
       # links; used only for the independent cross-layer check in the figures.
+      # Current season update (38, tag below): rebuilt from season_workbook.
+      # The frozen 29 May input stays pinned as manta_tows_frozen_20260529.
       manta_tows = list(
+        path = file.path(final_dir, "cache/season_update", paste0("manta_tows_", season_tag, ".rds")),
+        sha256 = "c92d06aea0eaa4abb64fa9423a48dc4a79cb77ad4074c71aa6a3732938e92d88"
+      ),
+      manta_tows_frozen_20260529 = list(
         path = file.path(data_root, "frozen/hmsc_v4/manta_footprints_120m.rds"),
         sha256 = "34079b26740473ec3a901547980b06e858d8da8417cd478e002e09d4e4e14154"
       ),
@@ -284,6 +301,14 @@ final_config <- function(final_dir) {
       manta_workbook_zip = list(
         path = file.path(data_root, "raw/cull_manta/260529-COTS-Manta-Cull-RHIS-Lawrence-CSIRO.xlsx.zip"),
         sha256 = "784d75d960b0874731e5ecd0d1ea34b0bb7b31dc872f6f8f7cdfa35d903013a4"
+      ),
+      # Season update (38): the newer program workbook, 22 Feb 2002 - 11 Oct
+      # 2026 (AIMS export, placed in the store 26 October 2026). Same sheets
+      # and columns as the frozen CSIRO export. 38 rebuilds the dive and tow
+      # inputs (assessment_dives, manta_tows, footprint_links) from it.
+      season_workbook = list(
+        path = file.path(data_root, "raw/cull_manta/2026-COTS-Cull-Manta-RHIS-AIMS-Matthews.xlsx"),
+        sha256 = "8452083eb8154630d5d3a1324a20b6c78f04318f2d81fb789b54fed4ae5f344a"
       ),
       manta_workbook = list(
         path = file.path(final_dir, "cache/unpacked/manta_workbook/260529-COTS-Manta-Cull-RHIS-Lawrence-CSIRO.xlsx"),
@@ -307,7 +332,13 @@ final_config <- function(final_dir) {
         path = file.path(data_root, "raw/reef_forecast/gbrPredsAdj_20262408.csv"),
         sha256 = "3de391611addd2d19cdd4012078d0073de463e5bc3146cf4512b76c01ddebde8"
       ),
+      # Current season update (38, tag below): rebuilt from season_workbook.
+      # The frozen 29 May input stays pinned as footprint_links_frozen_20260529.
       footprint_links = list(
+        path = file.path(final_dir, "cache/season_update", paste0("footprint_links_", season_tag, ".rds")),
+        sha256 = "122c5adddd72cc75457d37b5f939f0e6d74287cd67d3952ed0bee607816add7b"
+      ),
+      footprint_links_frozen_20260529 = list(
         path = file.path(data_root, "frozen/hmsc_v3/footprint_links_120m.rds"),
         sha256 = "8aad8b68a79b5b8d8ab67357037e04ae7cb008e68a3cea0c10be5b7d9a8c61dd"
       )
@@ -368,7 +399,10 @@ final_config <- function(final_dir) {
       training_years = c(2019L, 2026L),
       # Calendar 2026 holds only Jan-May, so "last season" for 2027 is the
       # most recent 12 months of dives and tows.
-      evidence_end = as.Date("2026-05-31"),
+      # Evidence end of the current product: the last record of season_workbook
+      # (season update 21 December 2026; delivered version 2026-05-31, archived
+      # in outputs/site_ranking/archive/ and the store's products/site_ranking/archive/).
+      evidence_end = as.Date("2026-10-11"),
       evidence_days = 365L,
       kernel_sigma_m = 300,
       # Priority classes by share of the reef's designated sites, from the top;
@@ -380,6 +414,13 @@ final_config <- function(final_dir) {
       # seasons, so reefs with fewer COTS get fewer A-C sites.
       density_calibration_years = c(2019L, 2026L),
       density_forecast_lag = 1L        # forecast for T - 1 informs season T
+    ),
+
+    # Season update (38-39). tag names the rebuilt inputs and products;
+    # frozen_end is the evidence end of the delivered 2027 products.
+    season_update = list(
+      tag = season_tag,
+      previous_end = as.Date("2026-05-31")   # evidence end of the archived version 39 compares against
     ),
 
     figures = list(

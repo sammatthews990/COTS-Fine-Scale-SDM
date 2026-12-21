@@ -131,7 +131,7 @@ ev_prev <- readRDS(file.path(cfg$dirs$cache, "cull_site_evidence_scores.rds")) |
   dplyr::filter(.data$window == "last_season") |>
   dplyr::select(dplyr::all_of(key), "site_problematic_prev", "site_quiet_prev", "cull_rate", "cull_effort",
                 "manta_strong", "manta_effort")
-roll_path <- file.path(cfg$dirs$cache, "deployment_rolling_evidence.rds")
+roll_path <- evidence_cache(cfg, "deployment_rolling_evidence.rds")
 if (!file.exists(roll_path)) {
   vis <- visit_info[visit_info$reef_name %in% site_reef, ]
   roll <- vector("list", nrow(vis))
@@ -214,7 +214,8 @@ scored <- dplyr::bind_rows(scored) |> dplyr::mutate(reef_year = paste(.data$reef
 score_cols <- c("habitat_lro", "habitat_fwd", "habitat_insample", names(combos))
 # Sites without a habitat prediction rank last (as in the deployed product).
 for (col in score_cols) scored[[col]][!is.finite(scored[[col]])] <- -1
-saveRDS(scored, file.path(cfg$dirs$cache, "deployment_validation_scored.rds"))write_table(dplyr::bind_rows(coefs), cfg, "deployment_validation_coefficients.csv")
+saveRDS(scored, evidence_cache(cfg, "deployment_validation_scored.rds"))
+write_table(dplyr::bind_rows(coefs), cfg, "deployment_validation_coefficients.csv")
 
 # --- Metrics ---------------------------------------------------------------------------
 curve <- function(d, col, target) {
@@ -278,6 +279,14 @@ diffs <- tibble::tibble(ranking = parts[, 1], metric = parts[, 2], difference = 
 write_table(diffs, cfg, "deployment_validation_differences.csv")
 
 # --- Manta: within reef-year model, leave-reef-out vs forward ----------------------
+# Season update (38): manta_tow_predictors.rds (17) indexes tows by row of the
+# frozen tow table, so this section is valid only on the frozen inputs. The
+# products (34-37) need only the cache and coefficients written above.
+if (!is.null(cfg$inputs$manta_tows_frozen_20260529) &&
+    !identical(input_path(cfg, "manta_tows"), input_path(cfg, "manta_tows_frozen_20260529"))) {
+  log_message("Season update inputs: skipping the manta model section (needs the frozen tow table)")
+  quit(save = "no")
+}
 tow_scores <- readRDS(file.path(cfg$dirs$cache, "manta_response_tow_scores.rds"))
 tows <- readRDS(checked_input(cfg, "manta_tows")) |>
   dplyr::select("visit_id", "year", "reef_name", "manta_evidence_class")

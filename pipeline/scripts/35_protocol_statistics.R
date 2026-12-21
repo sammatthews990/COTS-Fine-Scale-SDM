@@ -49,13 +49,13 @@ pooled_voyages <- c(1L, 2L, 3L, 5L, 10L, 25L, 50L)
 weak_class <- "weak_single_or_present_scar"
 
 # --- Inputs: 34's visits, guiding tows and zone ranks; 33's voyage ranking --------
-ctx <- readRDS(file.path(cfg$dirs$cache, "manta_zone_context.rds"))
+ctx <- readRDS(evidence_cache(cfg, "manta_zone_context.rds"))
 tows <- ctx$tows
 vis <- ctx$vis
 guide <- ctx$guide
 tow_sites <- ctx$tow_sites
 vis$follow_up <- ctx$visit_info$follow_up[match(vis$visit, ctx$visit_info$visit)]
-scored <- as.data.frame(readRDS(file.path(cfg$dirs$cache, "deployment_validation_scored.rds")))
+scored <- as.data.frame(readRDS(evidence_cache(cfg, "deployment_validation_scored.rds")))
 rank_key <- paste(scored$visit, scored$site_row)
 
 # --- Every dive of every visit: why it was chosen, and whether the zone loses it ---

@@ -150,3 +150,4 @@
 "raw/reefscan/cots_occurrences_FMPCRS_2025-05.csv",NA,"direct",22933,"d691cf1f8afd0e216473fb694d4c0a02efa9895a112cdd3a993c635c811a3db9","COTS Fine Scale SDM/data/ReefScan/cots_occurrences_FMPCRS_2025-05.csv"
 "raw/reefscan/cots_occurrences_FMPCRS_2026-01.csv",NA,"direct",5074,"2c23641e96444d83f176a866a6af8cb7238fa729a1fb38904a19657097ccdd05","COTS Fine Scale SDM/data/ReefScan/cots_occurrences_FMPCRS_2026-01.csv"
 "raw/reefscan/cots_occurrences_FMPCRS_2026-03.csv",NA,"direct",762,"c4705d2ab16fa5c3e3183a0e9e58ef63dee4470c8dcbe14a3cac4cb27fb87141","COTS Fine Scale SDM/data/ReefScan/cots_occurrences_FMPCRS_2026-03.csv"
+"raw/cull_manta/2026-COTS-Cull-Manta-RHIS-AIMS-Matthews.xlsx","season_workbook","pinned",35910283,"8452083eb8154630d5d3a1324a20b6c78f04318f2d81fb789b54fed4ae5f344a","COTS Control Program Manta, Cull and RHIS export to 11 Oct 2026 (AIMS), placed in the store 26 Oct 2026; read by 38"

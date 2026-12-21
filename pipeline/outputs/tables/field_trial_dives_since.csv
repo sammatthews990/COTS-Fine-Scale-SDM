@@ -1,0 +1,87 @@
+"group","reef_name","survey_date","site_name","voyage","total_cots","bottom_time","cpue","outcome","class_old","strong_tow_100m","strong_tow_300m","nearest_tow_30d_m"
+"Arlington","Arlington Reef (16-064)",2026-09-19,"TS_16-064_97",16,0,525,0,"ghost","E",FALSE,FALSE,NA
+"Breaking Patches","Breaking Patches (16-042)",2026-09-16,"TS_16-042_6",16,1,200,0.005,"low","D",FALSE,FALSE,NA
+"Breaking Patches","Breaking Patches (16-042)",2026-09-16,"TS_16-042_8",16,1,250,0.004,"low","B",FALSE,FALSE,NA
+"Breaking Patches","Breaking Patches (16-042)",2026-09-17,"TS_16-042_1",16,8,495,0.0162,"low","B",FALSE,FALSE,NA
+"Breaking Patches","Breaking Patches (16-042)",2026-09-17,"TS_16-042_3",16,6,540,0.0111,"low","B",FALSE,FALSE,NA
+"Briggs","Briggs Reef (16-074)",2026-09-22,"BRI_16-074_6",182,87,646,0.1347,"problematic","A",TRUE,TRUE,88
+"Briggs","Briggs Reef (16-074)",2026-09-22,"TS_16-074_8",182,86,576,0.1493,"problematic","A",TRUE,TRUE,42
+"Briggs","Briggs Reef (16-074)",2026-09-26,"BRI_16-074_1",183,12,466,0.0258,"problematic","C",FALSE,TRUE,70
+"Briggs","Briggs Reef (16-074)",2026-09-26,"TS_16-074_7",183,95,472,0.2013,"problematic","A",TRUE,TRUE,60
+"Briggs","Briggs Reef (16-074)",2026-09-26,"BRI_16-074_5",183,33,498,0.0663,"problematic","B",TRUE,TRUE,59
+"Briggs","Briggs Reef (16-074)",2026-09-27,"TS_16-074_7",183,25,385,0.0649,"problematic","A",TRUE,TRUE,60
+"Briggs","Briggs Reef (16-074)",2026-09-27,"TS_16-074_8",183,14,364,0.0385,"problematic","A",TRUE,TRUE,42
+"Briggs","Briggs Reef (16-074)",2026-10-04,"BRI_16-074_3",183,1,432,0.0023,"low","E",FALSE,FALSE,41
+"Briggs","Briggs Reef (16-074)",2026-10-04,"BRI_16-074_4",183,3,364,0.0082,"low","D",FALSE,FALSE,82
+"Briggs","Briggs Reef (16-074)",2026-10-04,"TS_16-074_8",183,15,376,0.0399,"problematic","A",TRUE,TRUE,42
+"Briggs","Briggs Reef (16-074)",2026-10-04,"TS_16-074_7",183,14,454,0.0308,"problematic","A",TRUE,TRUE,60
+"Briggs","Briggs Reef (16-074)",2026-10-05,"BRI_16-074_6",183,31,386,0.0803,"problematic","A",TRUE,TRUE,88
+"Briggs","Briggs Reef (16-074)",2026-10-05,"BRI_16-074_6",183,31,440,0.0705,"problematic","A",TRUE,TRUE,88
+"Briggs","Briggs Reef (16-074)",2026-10-05,"TS_16-074_7",183,4,8,0.5,"problematic","A",TRUE,TRUE,60
+"Briggs","Briggs Reef (16-074)",2026-10-05,"BRI_16-074_2",183,2,391,0.0051,"low","C",FALSE,FALSE,71
+"Fitzroy Is.","Fitzroy Island Reef (No 1) (16-054a)",2026-09-13,"TS_16-054a_2",16,0,125,0,"ghost","E",FALSE,FALSE,NA
+"Fitzroy Is.","Fitzroy Island Reef (No 1) (16-054a)",2026-09-13,"TS_16-054a_1",16,0,135,0,"ghost","E",FALSE,FALSE,NA
+"Fitzroy Is.","Fitzroy Island Reef (No 1) (16-054a)",2026-09-13,"TS_16-054a_3",16,0,180,0,"ghost","E",FALSE,FALSE,NA
+"Fitzroy Is.","Fitzroy Island Reef (No 2) (16-054b)",2026-09-13,"TS_16-054b_1",16,0,150,0,"ghost","C",FALSE,FALSE,NA
+"Fitzroy Is.","Fitzroy Island Reef (No 2) (16-054b)",2026-09-13,"TS_16-054b_2",16,0,210,0,"ghost","D",FALSE,FALSE,NA
+"Fitzroy Is.","Little Fitzroy Island Reef (16-055)",2026-09-13,"TS_16-055_1",16,1,180,0.0056,"low","B",FALSE,FALSE,NA
+"Flynn","Flynn Reef (16-065)",2026-09-19,"TS_16-065_8",16,0,360,0,"ghost","D",FALSE,FALSE,NA
+"Flynn","Flynn Reef (16-065)",2026-09-19,"TS_16-065_9",16,0,120,0,"ghost","C",FALSE,FALSE,NA
+"Flynn","Flynn Reef (16-065)",2026-09-19,"TS_16-065_7",16,0,390,0,"ghost","D",FALSE,FALSE,NA
+"Green Island","Green Island Reef (16-049)",2026-09-13,"TSRI_16-049_21",16,1,230,0.0043,"low","E",FALSE,FALSE,NA
+"Green Island","Green Island Reef (16-049)",2026-09-14,"TS_16-049_2",16,0,300,0,"ghost","E",FALSE,FALSE,NA
+"Michaelmas","Michaelmas Reef (16-060)",2026-07-31,"TS_16-060_28",70,12,350,0.0343,"problematic","B",FALSE,FALSE,NA
+"Michaelmas","Michaelmas Reef (16-060)",2026-07-31,"TS_16-060_28",70,12,350,0.0343,"problematic","B",FALSE,FALSE,NA
+"Michaelmas","Michaelmas Reef (16-060)",2026-07-31,"TS_16-060_60",70,11,350,0.0314,"problematic","C",FALSE,FALSE,NA
+"Michaelmas","Michaelmas Reef (16-060)",2026-07-31,"TS_16-060_60",70,4,350,0.0114,"low","C",FALSE,FALSE,NA
+"Michaelmas","Michaelmas Reef (16-060)",2026-09-15,"TS_16-060_60",16,4,300,0.0133,"low","C",FALSE,FALSE,NA
+"Michaelmas","Michaelmas Reef (16-060)",2026-09-16,"TS_16-060_28",16,0,150,0,"ghost","B",FALSE,FALSE,NA
+"Michaelmas","Michaelmas Reef (16-060)",2026-09-16,"TS_16-060_28",16,3,250,0.012,"low","B",FALSE,FALSE,NA
+"Milln","Milln Reef (16-067)",2026-07-09,"MIL_16-067_10",1,28,150,0.1867,"problematic","C",FALSE,TRUE,27
+"Milln","Milln Reef (16-067)",2026-07-09,"MIL_16-067_10",1,55,310,0.1774,"problematic","C",FALSE,TRUE,27
+"Milln","Milln Reef (16-067)",2026-07-09,"TS_16-067_11",1,9,200,0.045,"problematic","C",FALSE,TRUE,43
+"Milln","Milln Reef (16-067)",2026-07-30,"MIL_16-067_10",70,28,390,0.0718,"problematic","C",FALSE,TRUE,27
+"Milln","Milln Reef (16-067)",2026-07-30,"MIL_16-067_10",70,30,390,0.0769,"problematic","C",FALSE,TRUE,27
+"Milln","Milln Reef (16-067)",2026-07-30,"TS_16-067_11",70,64,390,0.1641,"problematic","C",FALSE,TRUE,43
+"Milln","Milln Reef (16-067)",2026-07-30,"TS_16-067_11",70,4,390,0.0103,"low","C",FALSE,TRUE,43
+"Milln","Milln Reef (16-067)",2026-09-19,"TS_16-067_8",16,0,360,0,"ghost","C",FALSE,FALSE,NA
+"Milln","Milln Reef (16-067)",2026-09-20,"TS_16-067_11",16,3,510,0.0059,"low","C",FALSE,FALSE,NA
+"Moore","Moore Reef (16-071)",2026-09-20,"TS_16-071_112",16,1,255,0.0039,"low","E",FALSE,FALSE,NA
+"Moore","Moore Reef (16-071)",2026-09-21,"TS_16-071_156",16,0,300,0,"ghost","E",FALSE,FALSE,NA
+"Moore","Moore Reef (16-071)",2026-09-21,"TS_16-071_164",16,0,240,0,"ghost",NA,FALSE,FALSE,NA
+"Moore","Moore Reef (16-071)",2026-09-21,"TS_16-071_147",16,2,270,0.0074,"low","C",FALSE,FALSE,NA
+"Moore","Moore Reef (16-071)",2026-09-21,"TS_16-071_112",16,0,270,0,"ghost","E",FALSE,FALSE,NA
+"Moore","Moore Reef (16-071)",2026-09-21,"TS_16-071_134",16,2,300,0.0067,"low","E",FALSE,FALSE,NA
+"Moore","Moore Reef (16-071)",2026-09-21,"TS_16-071_136",16,2,300,0.0067,"low","E",FALSE,FALSE,NA
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-18,"SUD_17-001a_112",178,4,420,0.0095,"low","E",FALSE,TRUE,63
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-18,"SUD_17-001a_113",178,1,424,0.0024,"low","E",FALSE,TRUE,49
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-19,"SUD_17-001a_121",178,15,433,0.0346,"problematic","E",TRUE,TRUE,51
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-19,"TS_17-001a_122",178,25,394,0.0635,"problematic","E",FALSE,TRUE,20
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-19,"SUD_17-001a_112",178,1,196,0.0051,"low","E",FALSE,TRUE,63
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-27,"SUD_17-001a_114",178,0,40,0,"ghost","E",FALSE,TRUE,34
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-27,"SUD_17-001a_115",178,2,150,0.0133,"low","E",FALSE,TRUE,91
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-27,"SUD_17-001a_123",178,9,343,0.0262,"problematic","E",FALSE,FALSE,55
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-27,"SUD_17-001a_120",178,33,279,0.1183,"problematic","E",FALSE,TRUE,101
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-27,"SUD_17-001a_108",178,5,144,0.0347,"problematic","E",FALSE,FALSE,64
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-27,"SUD_17-001a_124",178,6,84,0.0714,"problematic","E",FALSE,FALSE,64
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-07-28,"SUD_17-001a_117",178,0,245,0,"ghost","E",FALSE,TRUE,19
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-08-01,"TS_17-001a_122",179,6,376,0.016,"low","E",FALSE,TRUE,20
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-08-30,"SUD_17-001a_124",181,1,154,0.0065,"low","E",FALSE,FALSE,4366
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-08-30,"SUD_17-001a_120",181,5,371,0.0135,"low","E",FALSE,FALSE,2677
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-08-30,"TS_17-001a_122",181,12,385,0.0312,"problematic","E",FALSE,FALSE,3598
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-09-19,"SUD_17-001a_55",182,2,480,0.0042,"low","D",FALSE,FALSE,4452
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-09-20,"SUD_17-001a_116",182,0,244,0,"ghost","E",FALSE,FALSE,1031
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-09-20,"SUD_17-001a_16",182,7,503,0.0139,"low","E",TRUE,TRUE,11
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-09-20,"SUD_17-001a_125",182,1,295,0.0034,"low",NA,FALSE,FALSE,1582
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-09-21,"SUD_17-001a_126",182,5,662,0.0076,"low",NA,FALSE,FALSE,73
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-09-22,"TS_17-001a_122",16,32,290,0.1103,"problematic","E",FALSE,FALSE,2017
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-10-06,"SUD_17-001a_81",183,1,360,0.0028,"low","D",FALSE,TRUE,184
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-10-06,"SUD_17-001a_82",183,3,248,0.0121,"low","B",FALSE,FALSE,189
+"Sudbury","Sudbury Reef (No 1) (17-001a)",2026-10-06,"SUD_17-001a_83",183,0,280,0,"ghost","B",FALSE,TRUE,219
+"Thetford","Thetford Reef (16-068)",2026-09-20,"TS_16-068_16",16,8,180,0.0444,"problematic","E",FALSE,FALSE,NA
+"Thetford","Thetford Reef (16-068)",2026-09-20,"TS_16-068_28",16,2,360,0.0056,"low","E",FALSE,FALSE,NA
+"Thetford","Thetford Reef (16-068)",2026-09-20,"TS_16-068_27",16,1,360,0.0028,"low","E",FALSE,FALSE,NA
+"Thetford","Thetford Reef (16-068)",2026-09-22,"TS_16-068_16",16,3,390,0.0077,"low","E",FALSE,FALSE,NA
+"Upolu / Vlasoff","Upolu Reef (16-046)",2026-09-14,"TS_16-046_3",16,1,300,0.0033,"low","D",FALSE,FALSE,NA
+"Upolu / Vlasoff","Vlasoff Reef (16-044b)",2026-09-15,"TS_16-044b_24",16,0,200,0,"ghost",NA,FALSE,FALSE,NA
+"Upolu / Vlasoff","Upolu Reef (16-046)",2026-09-15,"TS_16-046_4",16,0,225,0,"ghost","E",FALSE,FALSE,NA

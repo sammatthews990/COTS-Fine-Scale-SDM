@@ -131,7 +131,8 @@ k <- priority_kml(cfg, table_out, table_out$priority_density_v2,
                                                         table_out$density_source, ", recent evidence weighted)"),
                                 `Last season` = table_out$evidence),
                   title = paste0("COTS cull site priority ", sr$target_season,
-                                 ", density-aware v2 (A red, B orange, C yellow, D pale yellow, E grey)"))
+                                 ", density-aware v2, evidence to ", format(sr$evidence_end, "%d %b %Y"),
+                                 " (A red, B orange, C yellow, D pale yellow, E grey)"))
 write_staged_kmz(cfg, k$kml, "site_ranking_density_v2_kmz", file.path(out_dir, "cots_cull_site_priority_density_v2_2027.kmz"))
 
 print(shift, width = Inf)

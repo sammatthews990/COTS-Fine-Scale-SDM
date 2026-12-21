@@ -1,0 +1,11 @@
+"class","records","n","ghost","low","problematic","high","mean_cpue","sites_dived","strong","negative","strong_rate","sites_towed","designated_sites"
+"A","dives",10,0,0,10,7,0.131014431570358,3,NA,NA,NA,NA,6
+"B","dives",11,2,6,3,1,0.0177965041667476,8,NA,NA,NA,NA,46
+"C","dives",17,3,6,8,6,0.0489711378586353,9,NA,NA,NA,NA,83
+"D","dives",8,3,5,0,0,0.002939942002442,8,NA,NA,NA,NA,131
+"E","dives",36,11,16,9,5,0.0181896317820277,27,NA,NA,NA,NA,283
+"A","tows",8,NA,NA,NA,NA,NA,NA,8,0,8,3,6
+"B","tows",17,NA,NA,NA,NA,NA,NA,4,12,4,6,46
+"C","tows",25,NA,NA,NA,NA,NA,NA,4,20,4,8,83
+"D","tows",78,NA,NA,NA,NA,NA,NA,1,77,1,29,131
+"E","tows",180,NA,NA,NA,NA,NA,NA,9,166,9,67,283

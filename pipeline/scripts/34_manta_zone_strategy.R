@@ -129,7 +129,7 @@ vis$plan <- as.Date(vapply(seq_len(nrow(vis)), function(i) {
 }, numeric(1)), origin = "1970-01-01")
 
 # --- Evidence, open sites and recent tows at the planning date ---------------------
-plan_path <- file.path(cfg$dirs$cache, "manta_zone_plan.rds")
+plan_path <- evidence_cache(cfg, "manta_zone_plan.rds")
 if (!file.exists(plan_path)) {
   site_dives <- dives[!is.na(dives$site_row), ]
   plan <- vector("list", nrow(vis))
@@ -199,7 +199,7 @@ zone_ranks <- c(combined = "zone_combined", habitat = "zone_habitat")
 
 # --- Tow-site links: designated sites within 100 m of each guiding tow -------------
 all_guide <- sort(unique(unlist(guide)))
-link_path <- file.path(cfg$dirs$cache, "manta_zone_tow_sites.rds")
+link_path <- evidence_cache(cfg, "manta_zone_tow_sites.rds")
 if (!file.exists(link_path)) {
   lines <- sf::st_sfc(lapply(all_guide, function(r) sf::st_linestring(rbind(c(tows$sx[r], tows$sy[r]), c(tows$ex[r], tows$ey[r])))),
                       crs = sf::st_crs(sites_sf))
@@ -318,7 +318,7 @@ run_visit <- function(i) {
              near_site = sum(near_site), high_open = v$n_high_open,
              high_all = sum(v$high), m, row.names = NULL)
 }
-counts_path <- file.path(cfg$dirs$cache, "manta_zone_counts.rds")
+counts_path <- evidence_cache(cfg, "manta_zone_counts.rds")
 if (!file.exists(counts_path)) {
   res <- vector("list", nrow(vis))
   for (i in seq_len(nrow(vis))) {
@@ -417,7 +417,7 @@ write_table(dplyr::select(absolute, -"config"), cfg, "manta_zone_absolute.csv")
 # site within 100 m of a strong guiding tow, or neither (crew judgement, weak
 # or older evidence). Scored with 33's deployment ranking (evidence to voyage
 # start), which is what a crew would hold when choosing dives.
-scored <- readRDS(file.path(cfg$dirs$cache, "deployment_validation_scored.rds"))
+scored <- readRDS(evidence_cache(cfg, "deployment_validation_scored.rds"))
 scored <- as.data.frame(scored[scored$visit %in% vis$visit, ])
 # The "other" pool is split by the strongest guiding tow within 100 m: a weak
 # scar (single or "present"), only negative tows, or no guiding tow at all.
@@ -466,7 +466,7 @@ write_table(pools, cfg, "manta_zone_dive_pools.csv")
 saveRDS(list(vis = vis, guide = guide, own = own, tows = tows[, c("survey_date", "sx", "sy", "ex", "ey", "strong", "manta_evidence_class")],
              tow_sites = tow_sites, sv = sv[, c("visit", "site_row", "open", "zone_combined")],
              dives = visit_dives, visit_info = visit_info),
-        file.path(cfg$dirs$cache, "manta_zone_context.rds"))
+        evidence_cache(cfg, "manta_zone_context.rds"))
 print(tidyr::pivot_wider(pools[, c("pool", "metric", "value")], names_from = "pool", values_from = "value"), n = Inf)
 print(absolute[absolute$config %in% c("full|all|1|fresh", "zone|combined|0.5|fresh", "shifted|combined|0.5|fresh", "block|9on3off|NA|fresh"),
                c("visit_type", "strategy", "ranking", "cut", "visits", "tows_saved", "high_lost", "low_avoided", "ghost_avoided", "aggs_found")], n = Inf)
