@@ -36,7 +36,9 @@ of effort.
   - Model choices are in `config.R` → `site_ranking`, chosen by the
     year-by-year forward test (script 19).
   - Ensembles with the manta model added nothing.
-  - Re-run script 20 each season with an updated `evidence_end`, then 21.
+  - Update with each new program export: 38 -> 20 -> 20b -> 33 -> 34 -> 36
+    -> 37 -> 21 -> 39 -> 40 (`pipeline/README.md`, "Updating the rankings
+    with new data"). Script 40 archives every version.
   - Script 21 adds exploration zones to the same KMZ: all high-ranked
     habitat outside cull sites and away from recent tows, as nested shaded
     bands (top 40/30/20/10 %). They replaced the top-10 discrete areas on
@@ -95,6 +97,14 @@ of effort.
   - *Product and report.* `*_density_v2_2027.*`. Report: Appendix D
     (#sec-density-v2), fig22 (v2), fig34 (ghost per miss). Run order:
     36 → 37 → 21.
+- **Season update (21 December).** The current 2027 product uses evidence to
+  11 October 2026 (AIMS export, `season_tag` 20261011). The delivered version
+  (evidence to 31 May 2026) is archived as `archive/evidence_20260531/` in
+  `outputs/site_ranking/` and the store's `products/site_ranking/`.
+  - Forward test of the delivered classes on the Cairns field-trial reefs:
+    74 % of > 0.04 dives in A-C (random 45 %); 93 % without Sudbury, whose
+    dense sites were forecast-only E and were dived on other intel.
+  - Report text and figures still describe the delivered version.
 - **Chosen settings (11 November).** The 2027 trial uses density-aware v2 with
   a dive rule at A–D and a follow-up tow zone at A–C (script 36, "chosen
   protocol" tables; report Results and Appendix D). The 5 November delivery
