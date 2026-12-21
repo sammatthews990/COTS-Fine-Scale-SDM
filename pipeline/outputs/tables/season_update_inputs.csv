@@ -1,0 +1,4 @@
+"table","rows","first","last","after_previous_version","file","sha256"
+"cull dives",50250,2002-02-22,2026-10-11,1076,"cull_observations_20261011.rds","fc8176c14f358f990c4e4a779903c5bfa2c58dade0e0d40139f2625e568deef5"
+"manta tows",220171,2012-11-29,2026-10-09,5817,"manta_tows_20261011.rds","c92d06aea0eaa4abb64fa9423a48dc4a79cb77ad4074c71aa6a3732938e92d88"
+"tow endpoints",220171,2012-11-29,2026-10-09,5817,"footprint_links_20261011.rds","122c5adddd72cc75457d37b5f939f0e6d74287cd67d3952ed0bee607816add7b"

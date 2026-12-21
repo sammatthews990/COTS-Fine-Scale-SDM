@@ -131,7 +131,7 @@ ev_prev <- readRDS(file.path(cfg$dirs$cache, "cull_site_evidence_scores.rds")) |
   dplyr::filter(.data$window == "last_season") |>
   dplyr::select(dplyr::all_of(key), "site_problematic_prev", "site_quiet_prev", "cull_rate", "cull_effort",
                 "manta_strong", "manta_effort")
-roll_path <- file.path(cfg$dirs$cache, "deployment_rolling_evidence.rds")
+roll_path <- evidence_cache(cfg, "deployment_rolling_evidence.rds")
 if (!file.exists(roll_path)) {
   vis <- visit_info[visit_info$reef_name %in% site_reef, ]
   roll <- vector("list", nrow(vis))
@@ -214,7 +214,7 @@ scored <- dplyr::bind_rows(scored) |> dplyr::mutate(reef_year = paste(.data$reef
 score_cols <- c("habitat_lro", "habitat_fwd", "habitat_insample", names(combos))
 # Sites without a habitat prediction rank last (as in the deployed product).
 for (col in score_cols) scored[[col]][!is.finite(scored[[col]])] <- -1
-saveRDS(scored, file.path(cfg$dirs$cache, "deployment_validation_scored.rds"))
+saveRDS(scored, evidence_cache(cfg, "deployment_validation_scored.rds"))
 write_table(dplyr::bind_rows(coefs), cfg, "deployment_validation_coefficients.csv")
 
 # --- Metrics ---------------------------------------------------------------------------

@@ -678,6 +678,10 @@ What this means:
 
 ## Cull-site priority for 2027 (20)
 
+> Current version: evidence to 11 October 2026 (see "Updating the rankings
+> with new data"). The numbers below are from the delivered version
+> (evidence to 31 May 2026), archived as `archive/evidence_20260531/`.
+
 Every EoTR designated cull site (15,884 sites on 576 reefs) is ranked within
 its reef for the 2027 season. Outputs are in `outputs/site_ranking/`:
 
@@ -1040,38 +1044,101 @@ Rscript pipeline/scripts/37_site_ranking_density_v2_2027.R # density-aware v2 pr
 Rscript pipeline/scripts/07_build_report_figures.R      # last: uses outputs of 06-21
 ```
 
-Season update (not part of the delivered run; see "Season update" below):
+Updating the rankings with new data (see the section below):
 
 ```powershell
-Rscript pipeline/scripts/38_prepare_season_update.R    # rebuild dive and tow inputs from the newer workbook (~1 min)
-# point assessment_dives, manta_tows, footprint_links at 38's outputs and set evidence_end, then:
-# 20 -> 20b -> 33 -> 34 -> 36 -> 37 -> 21
-Rscript pipeline/scripts/39_field_trial_comparison.R   # delivered vs updated classes on the 2026 field-trial reefs, regional KMZ
+Rscript pipeline/scripts/38_prepare_season_update.R    # rebuild dive and tow inputs from season_workbook (~1 min)
+# re-pin the three checksums 38 prints (config.R) and set site_ranking$evidence_end, then:
+Rscript pipeline/scripts/20_site_ranking_2027.R
+Rscript pipeline/scripts/20b_site_ranking_density_2027.R
+Rscript pipeline/scripts/33_deployment_validation.R
+Rscript pipeline/scripts/34_manta_zone_strategy.R
+Rscript pipeline/scripts/36_protocol_density.R
+Rscript pipeline/scripts/37_site_ranking_density_v2_2027.R
+Rscript pipeline/scripts/21_exploration_areas.R
+Rscript pipeline/scripts/39_field_trial_comparison.R   # previous version scored on the new records; regional KMZ
+Rscript pipeline/scripts/40_archive_site_ranking.R     # archive this version (never overwrites)
 ```
 
-### Season update (38-39, 21 December 2026)
+### Updating the rankings with new data (38-40; first update 21 December 2026)
 
-`38_prepare_season_update.R` rebuilds the three dive and tow inputs of the
-cull-site ranking (`assessment_dives`, `manta_tows`, `footprint_links`) from a
-newer program workbook (`season_workbook`: AIMS export to 11 October 2026)
-with `R/season_update.R`, which repeats the upstream code that built the
-frozen inputs. Run on the frozen 29 May export it reproduces all three
-exactly (49,130 dives; 214,319 tows with identical evidence classes and
-endpoints to 0 m). Tow ids are `<workbook>||<row>`, so they never match
-across exports: rebuild, do not append. The products are rerun with the
-rebuilt inputs pinned and `evidence_end` at the last record; the fitted
-models and class cut-offs refit on the longer record, as in a normal season
-rerun. 33 skips its manta-model section on rebuilt inputs, because
-`manta_tow_predictors.rds` (17) indexes the frozen tow table by row.
-`39_field_trial_comparison.R` scores the delivered classes (copied to
-`outputs/site_ranking/delivered_20260531/`) on the dives and tows after
-31 May on the 2026 field-trial reefs (strictly forward), compares old and new
-classes, and writes a light KMZ of the region. Branch
-`update/2026-10-evidence` holds the run.
+The 2027 cull-site priority is re-made whenever a newer program export
+(Manta and Cull sheets, CSIRO/AIMS format) arrives. Each version is archived.
 
-Fixed with it: 33 had two statements joined on one line (line 217) since the
-10 November reorganisation and did not parse; `find_repo_root()` now accepts
-a git worktree (`.git` is a file there).
+**Current version: evidence to 11 October 2026** (export
+`2026-COTS-Cull-Manta-RHIS-AIMS-Matthews.xlsx`, `season_tag` 20261011). The
+delivered version (evidence to 31 May 2026) is archived as
+`archive/evidence_20260531/`. Numbers in the sections above (20, 20b, 21, 36,
+37) describe the delivered version unless stated otherwise.
+
+Steps for the next update:
+
+1. Put the new export in the store (`raw/cull_manta/`), pin it as
+   `season_workbook` in `config.R` and `DATA_MANIFEST.csv`, set a new
+   `season_tag`, and set `season_update$previous_end` to the current
+   `evidence_end`.
+2. Run 38. It rebuilds `assessment_dives`, `manta_tows` and `footprint_links`
+   into `cache/season_update/` with `R/season_update.R`, which repeats the
+   upstream code that built the frozen inputs (on the frozen 29 May export it
+   reproduces all three exactly: 49,130 dives; 214,319 tows with identical
+   evidence classes and endpoints to 0 m). Re-pin the three checksums it
+   prints. Tow ids are `<workbook>||<row>` and change between exports, so
+   always rebuild, never append.
+3. Set `site_ranking$evidence_end` to the last record and run 20 -> 20b ->
+   33 -> 34 -> 36 -> 37 -> 21 -> 39 -> 40. The site and visit models and the
+   class cut-offs refit on the longer record, as in a normal season rerun;
+   habitat layers and the forward tests (15-19) are not refitted.
+4. Publish: copy `archive/evidence_<date>/` to the store's
+   `products/site_ranking/archive/` and the current products to
+   `products/site_ranking/` (a deliberate step; no script writes to the
+   store).
+
+Notes. Caches built from dives and tows (20b, 33, 34) carry a tag of the
+input checksums (`evidence_cache()`), so an update never reads a cache built
+from an older export. 33 skips its manta-model section on rebuilt inputs,
+because `manta_tow_predictors.rds` (17) indexes the frozen tow table by row.
+The replay and validation tables (33-36) are kept from the delivered run: the
+update reruns them only to build the 2027 layer. The report's numbers come
+from them and from the delivered version.
+
+#### Update of 21 December 2026 (evidence to 11 October 2026)
+
+- New records since 31 May: 1,076 dives and 5,817 tows (612 strong), GBR-wide
+  (`season_update_inputs.csv`). Evidence window 12 October 2025 - 11 October
+  2026: 3,314 dives, 17,388 tows (1,770 strong).
+- Models barely moved: site-evidence model (20) on 29,111 dives (was 28,431);
+  v2 site models on 18,820 dives and 90,712 site-visits (were 18,182 and
+  85,903), coefficients within 0.05; class cut-offs unchanged to three
+  decimals. GBR-wide v2 classes A 663, B 2,487, C 2,679, D 3,813, E 6,242
+  (were 676, 2,550, 2,884, 3,730, 6,044).
+- Field-trial reefs (Cairns sector, 18 reef labels; 39). The delivered
+  classes scored strictly forward on 82 dives at designated sites, 1 June -
+  11 October (`field_trial_old_classes_*.csv`): > 0.04 dives kept 74 % in
+  A-C (random 45 %) and 74 % in A-D (random 68 %). Without Sudbury, 93 % in
+  both (random 50 % and 72 %); the one miss was a Thetford dive at CPUE 0.044
+  with no tow in 30 days. Sudbury's four > 0.04 dives were all at E sites: the
+  reef had no dives or tows in the year to 31 May (forecast-only quota), and
+  the dense sites were dived on other intel, not tows (user, 21 December), so
+  they count under the dive rule's evidence exemption, not as protocol misses.
+  Small sample: 19 dives > 0.04 on four reefs. Dives were tow- and
+  crew-directed.
+- Class changes on the 549 trial-reef sites (`field_trial_class_changes_*.csv`):
+  331 unchanged, 141 up, 77 down. Sudbury's dense patch moved E -> A/B
+  (SUD_121 and SUD_122 A; SUD_120, 123, 108, 124 B), its dived-clean
+  neighbours stayed E, and its density rose from 5 % to 18 % with classes now
+  from the site models (A-C 23 sites, was 32). Up: Michaelmas, Thetford, Milln,
+  Briggs (5 of 8 A). Down: Moore (47 of 52 E), Flynn, Breaking Patches.
+  Arlington rose with no new finds: its October-November 2025 clean sweep
+  ages under the 90-day half-life (64 -> 40 effective tows), so read the rise
+  as "not checked recently".
+- Products: `outputs/site_ranking/` (current) and
+  `season_update_20261011/` with the regional field KMZ
+  (`..._cairns_trial_region.kmz`, 211 kB: 625 sites on 24 reefs, pop-ups with
+  current and previous class).
+
+Fixed with the tools (PR #2): 33 had two statements joined on line 217 since
+the 10 November reorganisation and did not parse; `find_repo_root()` now
+accepts a git worktree (`.git` is a file there).
 
 The three `03` fits are independent and can run in parallel (each uses 4
 cores; about 50 minutes each). `03 --smoke=1` runs a seconds-long pipeline

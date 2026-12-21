@@ -1,73 +1,73 @@
 "source","layer","reefs","sites","a","a_to_c","share_a_to_c","reefs_without_a_to_c"
-"GBR outbreak forecast only","within-reef",394,10679,1985,6831,0.639666635452758,7
-"dives","within-reef",13,264,48,168,0.636363636363636,0
-"dives and manta tows","within-reef",123,4060,762,2616,0.644334975369458,1
-"manta tows","within-reef",46,881,156,555,0.629965947786606,0
-"GBR outbreak forecast only","density-aware",394,10679,362,2319,0.21715516434123,12
-"dives","density-aware",13,264,71,179,0.678030303030303,0
-"dives and manta tows","density-aware",123,4060,1251,3024,0.744827586206897,0
-"manta tows","density-aware",46,881,272,684,0.77639046538025,0
-"GBR outbreak forecast only","12 m",394,10679,74,1746,0.163498454911509,16
-"dives","12 m",13,264,43,166,0.628787878787879,0
-"dives and manta tows","12 m",123,4060,628,2661,0.655418719211823,0
-"manta tows","12 m",46,881,90,565,0.641316685584563,0
-"GBR outbreak forecast only","recent",394,10679,73,1717,0.160782844835659,16
-"dives","recent",13,264,24,152,0.575757575757576,0
-"dives and manta tows","recent",123,4060,559,2620,0.645320197044335,0
-"manta tows","recent",46,881,89,559,0.634506242905789,0
-"GBR outbreak forecast only","recent, no forecast",394,10679,100,1948,0.182414083715704,13
-"dives","recent, no forecast",13,264,23,151,0.571969696969697,0
-"dives and manta tows","recent, no forecast",123,4060,609,2657,0.654433497536946,0
-"manta tows","recent, no forecast",46,881,99,584,0.662883087400681,0
-"GBR outbreak forecast only","recent, two-part",394,10679,107,2900,0.27156100758498,7
-"dives","recent, two-part",13,264,9,115,0.435606060606061,3
-"dives and manta tows","recent, two-part",123,4060,460,2505,0.616995073891626,0
-"manta tows","recent, two-part",46,881,14,307,0.348467650397276,0
-"GBR outbreak forecast only","recent, two-part, no forecast",394,10679,139,3124,0.292536754377751,7
-"dives","recent, two-part, no forecast",13,264,9,116,0.439393939393939,2
-"dives and manta tows","recent, two-part, no forecast",123,4060,507,2541,0.625862068965517,0
-"manta tows","recent, two-part, no forecast",46,881,17,327,0.37116912599319,0
-"GBR outbreak forecast only","two-part, damped lift",394,10679,276,3285,0.307613072385055,7
-"dives","two-part, damped lift",13,264,19,124,0.46969696969697,2
-"dives and manta tows","two-part, damped lift",123,4060,590,2585,0.636699507389163,0
-"manta tows","two-part, damped lift",46,881,34,339,0.384790011350738,0
-"GBR outbreak forecast only","two-part, no lift where searched clean",394,10679,155,3602,0.337297499765896,7
-"dives","two-part, no lift where searched clean",13,264,12,131,0.496212121212121,2
-"dives and manta tows","two-part, no lift where searched clean",123,4060,538,2657,0.654433497536946,0
-"manta tows","two-part, no lift where searched clean",46,881,17,366,0.415437003405221,0
-"GBR outbreak forecast only","two-part, site model",394,10679,1,5921,0.554452664107126,2
-"dives","two-part, site model",13,264,7,174,0.659090909090909,6
-"dives and manta tows","two-part, site model",123,4060,420,2445,0.602216748768473,7
-"manta tows","two-part, site model",46,881,3,565,0.641316685584563,1
-"GBR outbreak forecast only","two-part, site visit model",394,10679,15,7899,0.739675999625433,0
-"dives","two-part, site visit model",13,264,22,167,0.632575757575758,0
-"dives and manta tows","two-part, site visit model",123,4060,875,2737,0.674137931034483,0
-"manta tows","two-part, site visit model",46,881,0,516,0.585698070374574,0
-"GBR outbreak forecast only","two-part, site + visit model",394,10679,5,6448,0.60380185410619,1
-"dives","two-part, site + visit model",13,264,10,174,0.659090909090909,4
-"dives and manta tows","two-part, site + visit model",123,4060,526,2571,0.633251231527094,1
-"manta tows","two-part, site + visit model",46,881,3,527,0.598183881952327,0
-"GBR outbreak forecast only","two-part quota, site + visit order",394,10679,107,2900,0.27156100758498,7
-"dives","two-part quota, site + visit order",13,264,9,115,0.435606060606061,3
-"dives and manta tows","two-part quota, site + visit order",123,4060,460,2505,0.616995073891626,0
-"manta tows","two-part quota, site + visit order",46,881,14,307,0.348467650397276,0
-"GBR outbreak forecast only","density-aware v2",394,10679,107,2900,0.27156100758498,7
-"dives","density-aware v2",13,264,10,174,0.659090909090909,4
-"dives and manta tows","density-aware v2",123,4060,526,2571,0.633251231527094,1
-"manta tows","density-aware v2",46,881,3,527,0.598183881952327,0
-"GBR outbreak forecast only","density-aware v2, untowed neutral",394,10679,107,2900,0.27156100758498,7
-"dives","density-aware v2, untowed neutral",13,264,12,177,0.670454545454545,4
-"dives and manta tows","density-aware v2, untowed neutral",123,4060,553,2465,0.607142857142857,3
-"manta tows","density-aware v2, untowed neutral",46,881,4,568,0.64472190692395,0
-"GBR outbreak forecast only","density-aware v2, untowed neutral + habitat",394,10679,107,2900,0.27156100758498,7
-"dives","density-aware v2, untowed neutral + habitat",13,264,12,177,0.670454545454545,4
-"dives and manta tows","density-aware v2, untowed neutral + habitat",123,4060,548,2471,0.608620689655172,3
-"manta tows","density-aware v2, untowed neutral + habitat",46,881,4,572,0.649262202043133,0
-"GBR outbreak forecast only","density-aware v3, local tow density",394,10679,107,2900,0.27156100758498,7
-"dives","density-aware v3, local tow density",13,264,10,177,0.670454545454545,4
-"dives and manta tows","density-aware v3, local tow density",123,4060,539,2449,0.60320197044335,4
-"manta tows","density-aware v3, local tow density",46,881,3,569,0.645856980703746,0
-"GBR outbreak forecast only","density-aware v3, local tow density + aspect",394,10679,107,2900,0.27156100758498,7
-"dives","density-aware v3, local tow density + aspect",13,264,10,178,0.674242424242424,4
-"dives and manta tows","density-aware v3, local tow density + aspect",123,4060,540,2474,0.60935960591133,4
-"manta tows","density-aware v3, local tow density + aspect",46,881,3,574,0.651532349602724,0
+"GBR outbreak forecast only","within-reef",400,10760,2000,6884,0.639776951672862,7
+"dives","within-reef",15,260,46,164,0.630769230769231,0
+"dives and manta tows","within-reef",128,4014,747,2581,0.642999501743896,1
+"manta tows","within-reef",33,850,158,541,0.636470588235294,0
+"GBR outbreak forecast only","density-aware",400,10760,375,2374,0.220631970260223,12
+"dives","density-aware",15,260,56,166,0.638461538461538,0
+"dives and manta tows","density-aware",128,4014,1230,2960,0.737419033383159,0
+"manta tows","density-aware",33,850,262,658,0.774117647058824,0
+"GBR outbreak forecast only","12 m",400,10760,75,1763,0.163847583643123,16
+"dives","12 m",15,260,28,145,0.557692307692308,0
+"dives and manta tows","12 m",128,4014,616,2558,0.637269556552068,0
+"manta tows","12 m",33,850,83,531,0.624705882352941,0
+"GBR outbreak forecast only","recent",400,10760,75,1741,0.161802973977695,16
+"dives","recent",15,260,19,140,0.538461538461538,0
+"dives and manta tows","recent",128,4014,581,2578,0.64225211758844,0
+"manta tows","recent",33,850,81,526,0.618823529411765,0
+"GBR outbreak forecast only","recent, no forecast",400,10760,102,1957,0.181877323420074,13
+"dives","recent, no forecast",15,260,19,136,0.523076923076923,0
+"dives and manta tows","recent, no forecast",128,4014,627,2590,0.645241654210264,0
+"manta tows","recent, no forecast",33,850,84,529,0.622352941176471,0
+"GBR outbreak forecast only","recent, two-part",400,10760,108,2823,0.262360594795539,7
+"dives","recent, two-part",15,260,5,87,0.334615384615385,2
+"dives and manta tows","recent, two-part",128,4014,485,2416,0.601893373193822,0
+"manta tows","recent, two-part",33,850,12,268,0.315294117647059,0
+"GBR outbreak forecast only","recent, two-part, no forecast",400,10760,137,3064,0.284758364312268,7
+"dives","recent, two-part, no forecast",15,260,5,85,0.326923076923077,2
+"dives and manta tows","recent, two-part, no forecast",128,4014,522,2434,0.606377678126557,0
+"manta tows","recent, two-part, no forecast",33,850,15,270,0.317647058823529,0
+"GBR outbreak forecast only","two-part, damped lift",400,10760,271,3207,0.298048327137546,7
+"dives","two-part, damped lift",15,260,8,96,0.369230769230769,0
+"dives and manta tows","two-part, damped lift",128,4014,586,2489,0.620079720976582,0
+"manta tows","two-part, damped lift",33,850,29,302,0.355294117647059,0
+"GBR outbreak forecast only","two-part, no lift where searched clean",400,10760,150,3489,0.324256505576208,7
+"dives","two-part, no lift where searched clean",15,260,5,106,0.407692307692308,0
+"dives and manta tows","two-part, no lift where searched clean",128,4014,541,2547,0.634529147982063,0
+"manta tows","two-part, no lift where searched clean",33,850,18,327,0.384705882352941,0
+"GBR outbreak forecast only","two-part, site model",400,10760,2,5761,0.535408921933086,0
+"dives","two-part, site model",15,260,0,142,0.546153846153846,6
+"dives and manta tows","two-part, site model",128,4014,457,2486,0.619332336821126,7
+"manta tows","two-part, site model",33,850,1,389,0.457647058823529,0
+"GBR outbreak forecast only","two-part, site visit model",400,10760,14,8277,0.769237918215613,0
+"dives","two-part, site visit model",15,260,36,169,0.65,0
+"dives and manta tows","two-part, site visit model",128,4014,807,2604,0.648729446935725,0
+"manta tows","two-part, site visit model",33,850,1,342,0.402352941176471,0
+"GBR outbreak forecast only","two-part, site + visit model",400,10760,6,6516,0.605576208178439,0
+"dives","two-part, site + visit model",15,260,5,153,0.588461538461538,1
+"dives and manta tows","two-part, site + visit model",128,4014,535,2547,0.634529147982063,6
+"manta tows","two-part, site + visit model",33,850,1,346,0.407058823529412,0
+"GBR outbreak forecast only","two-part quota, site + visit order",400,10760,108,2823,0.262360594795539,7
+"dives","two-part quota, site + visit order",15,260,5,87,0.334615384615385,2
+"dives and manta tows","two-part quota, site + visit order",128,4014,485,2416,0.601893373193822,0
+"manta tows","two-part quota, site + visit order",33,850,12,268,0.315294117647059,0
+"GBR outbreak forecast only","density-aware v2",400,10760,108,2823,0.262360594795539,7
+"dives","density-aware v2",15,260,5,153,0.588461538461538,1
+"dives and manta tows","density-aware v2",128,4014,535,2547,0.634529147982063,6
+"manta tows","density-aware v2",33,850,1,346,0.407058823529412,0
+"GBR outbreak forecast only","density-aware v2, untowed neutral",400,10760,108,2823,0.262360594795539,7
+"dives","density-aware v2, untowed neutral",15,260,5,167,0.642307692307692,1
+"dives and manta tows","density-aware v2, untowed neutral",128,4014,549,2454,0.61136023916293,7
+"manta tows","density-aware v2, untowed neutral",33,850,1,385,0.452941176470588,0
+"GBR outbreak forecast only","density-aware v2, untowed neutral + habitat",400,10760,108,2823,0.262360594795539,7
+"dives","density-aware v2, untowed neutral + habitat",15,260,5,171,0.657692307692308,1
+"dives and manta tows","density-aware v2, untowed neutral + habitat",128,4014,541,2425,0.604135525660189,7
+"manta tows","density-aware v2, untowed neutral + habitat",33,850,1,390,0.458823529411765,0
+"GBR outbreak forecast only","density-aware v3, local tow density",400,10760,108,2823,0.262360594795539,7
+"dives","density-aware v3, local tow density",15,260,3,170,0.653846153846154,2
+"dives and manta tows","density-aware v3, local tow density",128,4014,530,2481,0.618086696562033,7
+"manta tows","density-aware v3, local tow density",33,850,1,363,0.427058823529412,0
+"GBR outbreak forecast only","density-aware v3, local tow density + aspect",400,10760,108,2823,0.262360594795539,7
+"dives","density-aware v3, local tow density + aspect",15,260,3,170,0.653846153846154,1
+"dives and manta tows","density-aware v3, local tow density + aspect",128,4014,531,2460,0.612855007473842,7
+"manta tows","density-aware v3, local tow density + aspect",33,850,1,368,0.432941176470588,0

@@ -45,10 +45,10 @@ summary <- tibble::tibble(
   rows = c(nrow(dives), nrow(tows), nrow(geom)),
   first = c(min(dives$survey_date), min(tows$survey_date), min(geom$survey_date)),
   last = c(max(dives$survey_date), max(tows$survey_date), max(geom$survey_date)),
-  after_frozen_export = c(sum(dives$survey_date > su$frozen_end), sum(tows$survey_date > su$frozen_end),
-                          sum(geom$survey_date > su$frozen_end)),
+  after_previous_version = c(sum(dives$survey_date > su$previous_end), sum(tows$survey_date > su$previous_end),
+                          sum(geom$survey_date > su$previous_end)),
   file = basename(paths),
   sha256 = unname(vapply(paths, sha256_file, "")))
 write_table(summary, cfg, "season_update_inputs.csv")
 print(summary, width = Inf)
-print(table(tows$manta_evidence_class[tows$survey_date > su$frozen_end]))
+print(table(tows$manta_evidence_class[tows$survey_date > su$previous_end]))
