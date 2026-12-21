@@ -39,6 +39,18 @@ if (identical(script_args()[["ccip_template_only"]], "1")) {
   write_table(tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$")), cfg, "figure_manifest.csv")
   quit(save = "no")
 }
+source(file.path(cfg$final_dir, "R", "metapop_concept_figure.R"))
+source(file.path(cfg$final_dir, "R", "workflow_figure.R"))
+if (identical(script_args()[["workflow_diagram_only"]], "1")) {
+  build_workflow_figure(cfg)
+  write_table(tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$")), cfg, "figure_manifest.csv")
+  quit(save = "no")
+}
+if (identical(script_args()[["metapop_concept_only"]], "1")) {
+  build_metapop_concept_figure(cfg)
+  write_table(tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$")), cfg, "figure_manifest.csv")
+  quit(save = "no")
+}
 if (identical(script_args()[["larval_concentration_only"]], "1")) {
   build_larval_concentration_figures(cfg)
   write_table(tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$")), cfg, "figure_manifest.csv")
@@ -59,10 +71,26 @@ if (identical(script_args()[["high_density_only"]], "1")) {
   write_table(tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$")), cfg, "figure_manifest.csv")
   quit(save = "no")
 }
+source(file.path(cfg$final_dir, "R", "manuscript_figures.R"))
+if (identical(script_args()[["manuscript_map_only"]], "1")) {
+  build_manuscript_map_figure(cfg)
+  write_table(tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$")), cfg, "figure_manifest.csv")
+  quit(save = "no")
+}
 if (identical(script_args()[["metacommunity_only"]], "1")) {
   build_metacommunity_figures(cfg)
   write_table(tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$")), cfg, "figure_manifest.csv")
   quit(save = "no")
+}
+
+# Rewrite only the three workflow figures; the others are drawn and discarded.
+workflow_figures_only <- identical(script_args()[["workflow_figures_only"]], "1")
+if (workflow_figures_only) {
+  write_figure <- save_figure
+  save_figure <- function(plot, cfg, name, width, height) {
+    if (name %in% c("fig17_search_2027_exploration.png", "fig22_protocol_batt_eyrie.png", "fig23_workflow_decision.png"))
+      write_figure(plot, cfg, name, width, height)
+  }
 }
 
 four_reef_maps_only <- identical(script_args()[["four_reef_maps_only"]], "1")
@@ -103,8 +131,8 @@ overview_panel <- function(id) {
   ggplot() +
     geom_sf(data = land, fill = ink$land, colour = NA) +
     geom_raster(data = d, aes(x, y, fill = value)) +
-    scale_fill_gradientn(
-      colours = ramp_blue, limits = limits, oob = scales::squish,
+    scale_fill_viridis_c(
+      limits = limits, oob = scales::squish,
       name = value_titles[[id]], labels = scales::label_number(accuracy = 0.01)
     ) +
     coord_sf(xlim = bbox[c(1, 3)], ylim = bbox[c(2, 4)], expand = FALSE, datum = NA) +
@@ -115,7 +143,7 @@ overview_panel <- function(id) {
       legend.key.height = grid::unit(0.18, "cm"), legend.title.position = "top"
     )
 }
-fig01 <- wrap_plots(lapply(layer_ids, overview_panel), nrow = 1) +
+fig01 <- wrap_plots(lapply(layer_ids, overview_panel), nrow = 1) + msw_tags() +
   plot_annotation(
     title = "Three delivered COTS layers across the GBR",
     subtitle = "Cell means at ~2.9 km for display; colour stretch is each layer's 2nd-98th percentile.",
@@ -193,8 +221,8 @@ percentile_scale <- scale_fill_gradientn(
   colours = ramp_blue, limits = c(0, 1), name = "Within-reef percentile",
   breaks = c(0, 0.5, 1), labels = c("lowest", "median", "highest")
 )
-width_scale <- scale_fill_gradientn(
-  colours = ramp_orange, limits = c(0, width_max),
+width_scale <- scale_fill_viridis_c(
+  option = "magma", direction = -1, limits = c(0, width_max),
   name = "HMSC 90% interval width", labels = scales::label_number(accuracy = 0.01)
 )
 # Top-rank emphasis for fig02: everything below the 70th within-reef
@@ -204,7 +232,7 @@ top_rank_floor <- 0.7
 top_rank_scale <- scale_fill_viridis_c(
   option = "viridis", limits = c(top_rank_floor, 1), oob = scales::squish,
   breaks = c(0.7, 0.8, 0.9, 1), labels = c("\u2264 70th", "80th", "90th", "100th"),
-  name = "Within-reef percentile (top 30% emphasised)"
+  name = "Within-reef percentile"
 )
 column_titles <- c(unname(fig02_layers), "Uncertainty")
 n_cols <- length(column_titles)
@@ -755,19 +783,17 @@ if (file.exists(file.path(tables_dir, "operations_cull_scenarios.csv"))) {
 if (file.exists(file.path(tables_dir, "manta_aggregation_cv_summary.csv"))) {
   agg <- read_table("manta_aggregation_cv_summary.csv") |>
     dplyr::filter(.data$subset == "aggregations (>= 2 strong tows), all years")
-  strat_labels <- c(layer_cv = "Primary layer, leave-reef-out", layer_deployed = "Primary layer, deployed (confounded)",
-                    systematic = "Systematic (every n-th tow)", random = "Random")
-  strat_cols <- c(layer_cv = layer_colours[["legacy_rg_year2026"]], layer_deployed = "#f39670",
-                  systematic = ink$secondary, random = ink$muted)
+  strat_labels <- c(layer_cv = "Habitat layer, held out", layer_deployed = "Habitat layer, in-sample",
+                    systematic = "Evenly spaced", random = "Random")
+  strat_cols <- c(layer_cv = key_colours[["habitat"]], layer_deployed = key_colours[["habitat"]],
+                  systematic = key_colours[["systematic"]], random = key_colours[["random"]])
   strat_lty <- c(layer_cv = "solid", layer_deployed = "42", systematic = "solid", random = "22")
   strat_shape <- c(layer_cv = 16, layer_deployed = 1, systematic = 15, random = 17)
   long <- dplyr::bind_rows(lapply(names(strat_labels), function(st) tibble::tibble(
     keep = agg$keep, strategy = st, value = agg[[st]], low = agg[[paste0(st, "_low")]], high = agg[[paste0(st, "_high")]])))
   long$strategy <- factor(long$strategy, levels = names(strat_labels))
   pa <- ggplot(long, aes(keep, value, colour = strategy, linetype = strategy)) +
-    geom_hline(yintercept = 0.95, colour = ink$axis, linewidth = 0.4) +
-    annotate("text", x = 0.3, y = 0.95, label = "95% of aggregations", hjust = 1, vjust = -0.5, size = 2.6,
-             colour = ink$secondary, family = report_font) +
+    geom_hline(yintercept = 0.95, colour = ink$axis, linewidth = 0.4, linetype = "dotted") +
     geom_ribbon(data = dplyr::filter(long, strategy == "layer_cv"), aes(ymin = low, ymax = high),
                 fill = strat_cols[["layer_cv"]], alpha = 0.15, colour = NA, show.legend = FALSE) +
     geom_line(linewidth = 0.7) +
@@ -777,29 +803,25 @@ if (file.exists(file.path(tables_dir, "manta_aggregation_cv_summary.csv"))) {
     scale_shape_manual(values = strat_shape, labels = strat_labels, name = NULL) +
     scale_x_reverse(labels = scales::label_percent()) +
     scale_y_continuous(labels = scales::label_percent(), limits = c(0.4, 1)) +
-    labs(x = "Share of manta tows kept in each survey", y = "Aggregations found (>= 1 tow kept)",
-         title = sprintf("Aggregations of >= 2 strong-evidence tows (n = %s, %s surveys)",
-                         format(agg$aggregations[1], big.mark = ","), format(agg$surveys[1], big.mark = ","))) +
+    labs(x = "Manta tows kept in each survey", y = "Aggregations found") +
     theme_report(8) +
-    theme(legend.position = "bottom", plot.title = element_text(size = 9)) +
-    guides(colour = guide_legend(nrow = 2), linetype = guide_legend(nrow = 2), shape = guide_legend(nrow = 2))
+    theme(legend.position = "inside", legend.position.inside = c(0.02, 0.02), legend.justification = c(0, 0),
+          legend.key.width = grid::unit(0.8, "cm"))
   sizes <- read_table("manta_aggregation_cv_by_size.csv") |>
     dplyr::filter(.data$keep == cfg$operations$headline_keep) |>
     tidyr::pivot_longer(dplyr::all_of(names(strat_labels)), names_to = "strategy", values_to = "value") |>
     dplyr::mutate(strategy = factor(.data$strategy, levels = names(strat_labels)),
-                  size_class = sprintf("%s\n(n = %s)", .data$size_class, trimws(format(.data$aggregations, big.mark = ","))),
+                  size_class = sub(" (isolated)", "", .data$size_class, fixed = TRUE),
                   size_class = factor(.data$size_class, levels = unique(.data$size_class)))
   pb <- ggplot(sizes, aes(value, size_class, colour = strategy, shape = strategy)) +
     geom_point(size = 2.2, position = position_dodge(width = 0.6)) +
     scale_colour_manual(values = strat_cols, labels = strat_labels, guide = "none") +
     scale_shape_manual(values = strat_shape, labels = strat_labels, guide = "none") +
     scale_x_continuous(labels = scales::label_percent(), limits = c(NA, 1)) +
-    labs(x = sprintf("Found with %d%% of tows kept", round(100 * cfg$operations$headline_keep)), y = NULL,
-         title = "By aggregation size") +
-    theme_report(8) +
-    theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(colour = ink$primary),
-          plot.title = element_text(size = 9))
-  fig13 <- (pa | pb) + plot_layout(widths = c(1.5, 1)) +
+    labs(x = sprintf("Found with %d%% of tows kept", round(100 * cfg$operations$headline_keep)),
+         y = "Strong-evidence tows in the aggregation") +
+    theme_report(8)
+  fig13 <- (pa | pb) + plot_layout(widths = c(1.5, 1)) + msw_tags() +
     plot_annotation(
       title = "Can manta tows be cut without missing aggregations?",
       subtitle = paste(
@@ -989,6 +1011,11 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
   cull_sites <- sf::st_read(file.path(cfg$dirs$cache, "cull_sites_designated.gpkg"), quiet = TRUE)
   cull_sites <- cull_sites[!duplicated(paste(cull_sites$reef_name, cull_sites$site_name)), ] |>
     dplyr::left_join(priority[, c("reef_name", "site_name", "priority")], by = c("reef_name", "site_name"))
+  # Density-aware v2 classes (37), the product chosen for the 2027 trial.
+  density_sites <- utils::read.csv(file.path(ranking_dir, "cots_cull_site_priority_density_v2_2027.csv"), stringsAsFactors = FALSE)
+  density_reefs <- utils::read.csv(file.path(ranking_dir, "cots_cull_site_priority_density_v2_2027_reefs.csv"), stringsAsFactors = FALSE)
+  cull_sites$priority_density <- density_sites$priority_density_v2[match(paste(cull_sites$reef_name, cull_sites$site_name),
+                                                                         paste(density_sites$reef_name, density_sites$site_name))]
   tow_geom <- readRDS(checked_input(cfg, "footprint_links"))$manta |>
     dplyr::group_by(.data$visit_id) |>
     dplyr::summarise(sx = dplyr::first(.data$start_x), sy = dplyr::first(.data$start_y),
@@ -999,7 +1026,6 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
     dplyr::filter(is.finite(.data$sx), .data$survey_date > cfg$site_ranking$evidence_end - 365 * 5,
                   .data$survey_date <= cfg$site_ranking$evidence_end)
   priority_cols <- c(A = "#e34948", B = "#eb6834", C = "#eda100", D = "#f2d98d", E = "#898781")
-  priority_labels <- c(A = "A: top 20%", B = "B: 20-50%", C = "C: 50-66%", D = "D: 66-80%", E = "E: bottom 20%")
   fig17_panel <- function(slug) {
     i <- match(slug, names(reef_ids))
     p <- reef_panels[[i]]
@@ -1011,11 +1037,11 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
     ggplot() +
       tidyterra::geom_spatraster_rgb(data = reef_imagery[[i]], maxcell = 2e6) +
       geom_sf(data = p$polygon, fill = NA, colour = "white", linewidth = 0.25) +
-      geom_sf(data = sites_r, aes(fill = priority), colour = NA, alpha = 0.75) +
+      geom_sf(data = sites_r, aes(fill = priority_density), colour = NA, alpha = 0.75) +
       geom_segment(data = tows_r, aes(x = sx, y = sy, xend = ex, yend = ey, linetype = "Manta tows, last 5 seasons"),
                    colour = "#9ec5f4", linewidth = 0.3, alpha = 0.8) +
       geom_sf(data = explore_r[order(explore_r$habitat_floor), ], aes(alpha = zone), fill = "#7b68d9", colour = NA) +
-      scale_fill_manual(values = priority_cols, labels = priority_labels, name = "Cull-site priority 2027", na.translate = FALSE) +
+      scale_fill_manual(values = priority_cols, limits = names(priority_cols), name = "Cull-site priority 2027 (density-aware v2)", na.translate = FALSE) +
       scale_alpha_manual(values = stats::setNames(rep(zone_alpha, length(zone_levels)), zone_levels),
                          name = "Exploration zones", drop = FALSE) +
       scale_linetype_manual(values = c("Manta tows, last 5 seasons" = "solid"), name = NULL) +
@@ -1027,12 +1053,13 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
                fill = "#7b68d9", alpha = 1 - (1 - zone_alpha)^seq_along(zone_levels))),
              linetype = guide_legend(order = 3, override.aes = list(colour = "#3987e5", linewidth = 0.6)))
   }
-  fig17 <- (fig17_panel("batt") | fig17_panel("eyrie")) +
+  # Class legend from Eyrie: Batt has no E sites under the v2 classes.
+  fig17 <- (fig17_panel("batt") + guides(fill = "none") | fig17_panel("eyrie")) +
     plot_layout(widths = c(1.35, 1), guides = "collect") +
     plot_annotation(
       title = "Where to search in 2027: ranked cull sites and rarely searched habitat",
       subtitle = paste(
-        "Cull sites coloured by 2027 priority (habitat + last 12 months of dives and manta tows).",
+        "Cull sites coloured by 2027 density-aware v2 priority (reef's recent density and the site's own record).",
         "Purple: habitat outside the cull sites and > 150 m from any manta tow in the last 5 seasons; darker is better-ranked habitat.", sep = "\n"),
       caption = paste(
         "Exploration zones: reef 0.5-16 m deep, > 100 m from cull sites, in the reef's top 40, 30, 20 and 10 % of habitat",
@@ -1049,13 +1076,9 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
   recent12 <- recent[recent$survey_date > cfg$site_ranking$evidence_end - 365, ]
   recent12$evidence <- ifelse(recent12$manta_evidence_class %in% strong_classes, "Strong evidence", "Weak or none")
   recent12 <- recent12[order(recent12$evidence == "Strong evidence"), ]   # strong tows drawn on top
-  # Density-aware v2 classes (37) on two dense reefs, a culled-down reef (Big
+  # Density-aware v2 classes on two dense reefs, a culled-down reef (Big
   # Broadhurst) and a southern reef (Lady Musgrave).
-  density_sites <- utils::read.csv(file.path(ranking_dir, "cots_cull_site_priority_density_v2_2027.csv"), stringsAsFactors = FALSE)
-  density_reefs <- utils::read.csv(file.path(ranking_dir, "cots_cull_site_priority_density_v2_2027_reefs.csv"), stringsAsFactors = FALSE)
-  cull_sites$priority_density <- density_sites$priority_density_v2[match(paste(cull_sites$reef_name, cull_sites$site_name),
-                                                                         paste(density_sites$reef_name, density_sites$site_name))]
-  # Replay numbers for the two zones (36), v2 product layer.
+  # Replay numbers for the chosen zone (36), v2 product layer.
   pzs <- read_table("protocol_density_statistics.csv")
   pz <- function(zone, metric) pzs$value[pzs$scope == "all visits" & !pzs$random & pzs$layer %in% "density-aware v2, untowed neutral" &
                                            pzs$zone == zone & pzs$rule == "none" & pzs$memory %in% TRUE & pzs$metric == metric]
@@ -1076,7 +1099,6 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
     label <- fig22_reefs[[slug]]
     in_reef <- function(x) grepl(paste0("(", label, ")"), x, fixed = TRUE)
     sites_r <- sf::st_transform(cull_sites[in_reef(cull_sites$reef_name), ], sf::st_crs(g$polygon))
-    zone_r <- sf::st_sf(geometry = sf::st_union(sf::st_buffer(sites_r[sites_r$priority_density %in% c("A", "B"), ], 100)))
     zone_c <- sf::st_sf(geometry = sf::st_union(sf::st_buffer(sites_r[sites_r$priority_density %in% c("A", "B", "C"), ], 100)))
     explore_r <- sf::st_transform(explore[in_reef(explore$reef_name), ], sf::st_crs(g$polygon))
     tows_r <- recent12[recent12$sx > frame[1] & recent12$sx < frame[3] & recent12$sy > frame[2] & recent12$sy < frame[4], ]
@@ -1087,46 +1109,41 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
       geom_sf(data = explore_r[order(explore_r$habitat_floor), ], aes(alpha = zone), fill = "#7b68d9", colour = NA) +
       geom_sf(data = sites_r, aes(fill = priority_density), colour = NA, alpha = 0.8) +
       geom_segment(data = tows_r, aes(x = sx, y = sy, xend = ex, yend = ey, colour = evidence, linewidth = evidence)) +
-      geom_sf(data = zone_c, aes(linetype = "Extended to A-C + 100 m (fewer misses)"), fill = NA, colour = "#f2b705", linewidth = 0.6) +
-      geom_sf(data = zone_r, aes(linetype = "Follow-up tow zone: A-B + 100 m"), fill = NA, colour = "white", linewidth = 0.7) +
+      geom_sf(data = zone_c, aes(linetype = "Follow-up tow zone: A-C + 100 m"), fill = NA, colour = "white", linewidth = 0.7) +
       scale_fill_manual(values = priority_cols, limits = names(priority_cols), name = "Site priority (density-aware v2)",
                         na.translate = FALSE) +
       scale_colour_manual(values = c("Strong evidence" = "#2ee6ff", "Weak or none" = "#cde2fb"),
                           limits = c("Strong evidence", "Weak or none"), name = "Manta tows, last 12 months") +
       scale_linewidth_manual(values = c("Strong evidence" = 0.9, "Weak or none" = 0.25),
                              limits = c("Strong evidence", "Weak or none"), guide = "none") +
-      scale_linetype_manual(values = c(`Follow-up tow zone: A-B + 100 m` = "22", `Extended to A-C + 100 m (fewer misses)` = "42"), limits = c("Follow-up tow zone: A-B + 100 m", "Extended to A-C + 100 m (fewer misses)"), name = NULL) +
+      scale_linetype_manual(values = c(`Follow-up tow zone: A-C + 100 m` = "22"), limits = "Follow-up tow zone: A-C + 100 m", name = NULL) +
       scale_alpha_manual(values = stats::setNames(rep(zone_alpha, length(zone_levels)), zone_levels),
                          name = "Exploration zones", drop = FALSE) +
       coord_sf(xlim = frame[c(1, 3)], ylim = frame[c(2, 4)], expand = FALSE, datum = NA) +
-      labs(title = paste0(sub(" \\(.*", "", sub("^\\((Big|Little)\\) ", "\\1 ", g$name)), " (", label, ")"),
-           subtitle = sprintf("Expected problematic dives %.0f %%\nA %d, A-B %d, A-C %d, A-D %d of %d sites",
-                              100 * rd$reef_density_v2, rd$priority_a, rd$priority_a + rd$priority_b,
-                              rd$priority_a + rd$priority_b + rd$priority_c, rd$sites - rd$priority_e, rd$sites)) +
+      labs(title = paste0(sub(" \\(.*", "", sub("^\\((Big|Little)\\) ", "\\1 ", g$name)), " (", label, ")")) +
       theme_map(8) +
       theme(plot.subtitle = element_text(size = 7, colour = ink$secondary)) +
       guides(fill = guide_legend(order = 1, nrow = 1, override.aes = list(alpha = 0.9)),
              colour = guide_legend(order = 2, override.aes = list(linewidth = c(0.9, 0.4))),
-             linetype = guide_legend(order = 3, override.aes = list(colour = c("#52514e", "#d99a00"))),
+             linetype = guide_legend(order = 3, override.aes = list(colour = "#52514e")),
              alpha = guide_legend(order = 4, nrow = 1, override.aes = list(
                fill = "#7b68d9", alpha = 1 - (1 - zone_alpha)^seq_along(zone_levels))))
   }
-  # One legend, from Batt (every key present); other reefs may lack strong tows
-  # or a band, which would make patchwork collect a second, partial legend.
+  # One legend, from Eyrie (every key present); other reefs may lack E sites,
+  # strong tows or a band, which would make patchwork collect a partial legend.
   no_legend <- guides(fill = "none", colour = "none", linetype = "none", alpha = "none")
-  fig22 <- ((fig22_panel("batt") | fig22_panel("eyrie") + no_legend) + plot_layout(widths = c(1.35, 1))) /
+  fig22 <- ((fig22_panel("batt") + no_legend | fig22_panel("eyrie")) + plot_layout(widths = c(1.35, 1))) /
     ((fig22_panel("broadhurst") + no_legend | fig22_panel("lady_musgrave") + no_legend) + plot_layout(widths = c(1, 1))) +
     plot_layout(guides = "collect") +
     plot_annotation(
-      title = "On a follow-up visit: tow the A-B zone (or A-C), dive strong evidence, and dive other sites only if A-D",
+      title = "On a follow-up visit: tow the A-C zone, dive strong evidence, and dive other sites only if A-D",
       subtitle = paste(
         "Cull sites coloured by density-aware v2 priority: each site's chance of a problematic dive, from the reef's recent density and the",
         "site's own record of dives and tows. Expected problematic dives: the reef's dives and tows weighted to the last 90 days.",
-        "White dashed: A-B sites plus 100 m, the ground towed on a follow-up visit (open sites and sites near strong tows earlier that",
-        sprintf("season are added on the day). Amber dashed: the zone extended to A-C; in the 2020-2026 replay it saved %.0f %% rather than %.0f %%",
-                100 * pz("A-C", "tows_saved_follow_up_pct"), 100 * pz("A-B", "tows_saved_follow_up_pct")),
-        sprintf("of follow-up tows and missed %d rather than %d dives above 0.04. Purple: exploration zones (rarely searched habitat).",
-                as.integer(pz("A-C", "high_missed")), as.integer(pz("A-B", "high_missed"))), sep = "\n"),
+        "White dashed: A-C sites plus 100 m, the ground towed on a follow-up visit (open sites and sites near strong tows earlier that",
+        sprintf("season are added on the day). In the 2020-2026 replay the zone saved %.0f %% of follow-up tows and missed %d dives above 0.04.",
+                100 * pz("A-C", "tows_saved_follow_up_pct"), as.integer(pz("A-C", "high_missed"))),
+        "Purple: exploration zones (rarely searched habitat).", sep = "\n"),
       caption = paste(
         paste0("Tows and evidence to ", format(cfg$site_ranking$evidence_end, "%d %B %Y"),
                "; strong evidence = COTS seen, >= 2 feeding scars, or scars recorded as common."),
@@ -1139,45 +1156,9 @@ if (file.exists(file.path(ranking_dir, "cots_exploration_zones_2027.gpkg"))) {
   save_figure(fig22, cfg, "fig22_protocol_batt_eyrie.png", width = 7.5, height = 10)
 }
 
-# --- fig23: proposed on-water workflow for a reef visit (35) ----------------------
-wf_boxes <- tibble::tribble(
-  ~id,      ~x,   ~y,  ~w,  ~h,  ~new,  ~label,
-  "plan",   2.1,  9.0, 3.8, 1.2, TRUE,  "Before each voyage\nrefresh the ranking to departure;\nissue A–E maps and tow zones",
-  "open",   2.1,  7.1, 3.8, 1.0, FALSE, "Dive open sites first\n(last dive > 0.04); cull to < 0.04",
-  "tow",    2.1,  4.9, 3.8, 1.6, TRUE,  "Manta tow\nfirst visit: whole reef\nfollow-up: A–C zone, open sites and\nsites near earlier strong tows",
-  "strong", 6.4,  4.9, 3.2, 1.2, FALSE, "Strong tow within 100 m?\nCOTS seen, >= 2 scars\nor scars 'common'",
-  "rank",   6.4,  2.6, 3.2, 1.0, TRUE,  "Site ranked A–C?\n(top two-thirds of the reef)",
-  "dive1",  10.1, 4.9, 2.6, 0.8, FALSE, "Dive",
-  "dive2",  10.1, 2.6, 2.6, 1.4, FALSE, "Dive at crew discretion\nweak scar, negative tows,\nadjacent or long-unvisited",
-  "defer",  6.4,  0.7, 3.2, 0.9, TRUE,  "Defer to the next visit\nor the annual check"
-)
-wf_arrows <- tibble::tribble(
-  ~x,   ~y,   ~xend, ~yend, ~label, ~lx,  ~ly,
-  2.1,  8.4,  2.1,   7.6,   "",     NA,   NA,
-  2.1,  6.6,  2.1,   5.7,   "",     NA,   NA,
-  4.0,  4.9,  4.8,   4.9,   "",     NA,   NA,
-  8.0,  4.9,  8.8,   4.9,   "yes",  8.4,  5.15,
-  6.4,  4.3,  6.4,   3.1,   "no",   6.65, 3.7,
-  8.0,  2.6,  8.8,   2.6,   "yes",  8.4,  2.85,
-  6.4,  2.1,  6.4,   1.15,  "no",   6.65, 1.6
-)
-fig23 <- ggplot() +
-  geom_segment(data = wf_arrows, aes(x = x, y = y, xend = xend, yend = yend), colour = ink$secondary, linewidth = 0.4,
-               arrow = grid::arrow(length = grid::unit(0.08, "in"), type = "closed")) +
-  geom_text(data = wf_arrows[!is.na(wf_arrows$lx), ], aes(x = lx, y = ly, label = label), colour = ink$secondary,
-            size = 2.6, family = report_font) +
-  geom_rect(data = wf_boxes, aes(xmin = x - w / 2, xmax = x + w / 2, ymin = y - h / 2, ymax = y + h / 2, fill = new, colour = new),
-            linewidth = 0.5) +
-  geom_text(data = wf_boxes, aes(x = x, y = y, label = label), colour = ink$primary, size = 2.7, lineheight = 0.95,
-            family = report_font) +
-  scale_fill_manual(values = c(`TRUE` = ramp_blue[1], `FALSE` = ink$surface), guide = "none") +
-  scale_colour_manual(values = c(`TRUE` = ramp_blue[4], `FALSE` = ink$axis), guide = "none") +
-  annotate("text", x = 0.2, y = -0.3, hjust = 0, size = 2.5, colour = ink$secondary, family = report_font,
-           label = "Blue: new steps. Crews may override any step when they see COTS or fresh feeding; record each dive's evidence, rank and any override.") +
-  coord_cartesian(xlim = c(0.1, 11.5), ylim = c(-0.5, 9.7), expand = FALSE) +
-  theme_void() +
-  theme(plot.background = element_rect(fill = ink$surface, colour = NA))
-save_figure(fig23, cfg, "fig23_workflow_decision.png", width = 7.5, height = 4.6)
+# --- fig23: proposed on-water workflow for a reef visit (35-36) -------------------
+# Drawn in R/workflow_figure.R as a staged IPM-style decision tree.
+build_workflow_figure(cfg)
 
 # --- fig33: tow zone and dive rule trade-offs, within-reef vs density-aware v1, v2 (36) --
 if (file.exists(file.path(tables_dir, "protocol_density_tradeoff.csv"))) {
@@ -1278,8 +1259,9 @@ if (file.exists(file.path(tables_dir, "protocol_density_statistics.csv"))) {
   opts$tone <- dplyr::case_when(opts$group %in% c("Evidence alone", "Random") ~ opts$group,
                                 startsWith(opts$label, "Within") ~ "Within-reef", startsWith(opts$label, "v1") ~ "Density-aware v1",
                                 startsWith(opts$label, "v2") ~ "Density-aware v2", TRUE ~ opts$group)
-  tone_cols <- c(`Evidence alone` = ink$muted, Random = ink$axis, `Within-reef` = "#3987e5",
-                 `Density-aware v1` = "#eb6834", `Density-aware v2` = "#1baf7a")
+  tone_cols <- c(`Evidence alone` = key_colours[["evidence"]], Random = key_colours[["random"]],
+                 `Within-reef` = key_colours[["combined"]], `Density-aware v1` = key_colours[["density_v1"]],
+                 `Density-aware v2` = key_colours[["density_v2"]])
   # The three options with the most ghost dives avoided per dive above 0.04 missed.
   opts$best <- rank(-opts$ratio, ties.method = "first") <= 3
   opts$group <- factor(opts$group, unique(opts$group))
@@ -1291,30 +1273,30 @@ if (file.exists(file.path(tables_dir, "protocol_density_statistics.csv"))) {
     geom_col(aes(fill = tone), width = 0.68) +
     geom_col(data = opts[opts$best, ], fill = NA, colour = ink$primary, linewidth = 0.6, width = 0.68) +
     geom_errorbar(aes(xmin = low, xmax = high), orientation = "y", width = 0.25, linewidth = 0.35, colour = ink$secondary) +
-    geom_text(aes(x = 13.4, label = text, fontface = ifelse(best, "bold", "plain")), hjust = 0, size = 2.5,
-              colour = ink$primary, family = report_font) +
     scale_y_discrete(labels = function(k) opts$label[match(k, paste(opts$group, opts$label))]) +
-    scale_x_continuous(limits = c(0, 18.2), breaks = seq(0, 12, 2), expand = expansion(mult = c(0, 0))) +
+    scale_x_continuous(limits = c(0, max(opts$high) * 1.03), breaks = seq(0, 12, 4), expand = expansion(mult = c(0, 0))) +
     scale_fill_manual(values = tone_cols, guide = "none") +
     facet_grid(group ~ ., scales = "free_y", space = "free_y", switch = "y") +
     labs(title = "Ghost dives avoided per dive above 0.04 missed",
          subtitle = paste("Replay of 2020–2026 reef visits; dive rules apply to dives without a strong tow within 100 m (crew discretion",
                           "within the classes). Whiskers: 95% interval over 300 reef-year resamples. Dashed: random skipping.", sep = "\n"),
-         x = "Ghost dives avoided per dive above 0.04 missed", y = NULL,
+         x = "Ghost dives avoided per high-density dive missed", y = NULL,
          caption = paste("Outlined and bold: the three options with the most ghost dives avoided per dive above 0.04 missed.",
                          "Labels: ratio, then dives above 0.04 missed (share of all such dives). With the tow zone: follow-up visits tow the zone with season memory.",
                          sep = "\n")) +
     theme_report() +
-    theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, face = "bold", size = 7.5),
-          panel.grid.major.y = element_blank(), panel.spacing.y = grid::unit(0.25, "lines"),
-          axis.text.y = element_text(size = 7.5))
-  save_figure(fig34, cfg, "fig34_ghost_per_miss.png", width = 7.5, height = 5.5)
+    theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, face = "bold", size = 8),
+          panel.spacing.y = grid::unit(0.25, "lines"), axis.text.y = element_text(size = 8))
+  save_figure(fig34, cfg, "fig34_ghost_per_miss.png", width = 7.1, height = 5.2)
 }
 
+if (workflow_figures_only) quit(save = "no")
 if (file.exists(file.path(tables_dir, "metacommunity_candidates.csv"))) build_metacommunity_figures(cfg)
 if (file.exists(file.path(tables_dir, "calibration_20261021_summary.csv"))) build_calibration_report_figures(cfg)
 if (file.exists(file.path(tables_dir, "larval_concentration_scope.csv"))) build_larval_concentration_figures(cfg)
 if (file.exists(file.path(tables_dir, "cull_high_density_fixed.csv"))) build_high_density_figures(cfg)
 if (file.exists(file.path(tables_dir, "manta_aggregation_cv_summary.csv"))) build_report_highlight_figures(cfg)
+build_manuscript_map_figure(cfg)
+build_metapop_concept_figure(cfg)
 manifest <- tibble::tibble(file = list.files(cfg$dirs$figures, pattern = "^fig.*\\.png$"))
 write_table(manifest, cfg, "figure_manifest.csv")

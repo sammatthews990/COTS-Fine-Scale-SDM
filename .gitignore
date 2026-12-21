@@ -10,6 +10,10 @@
 *.rds
 
 
+# GBRF final-report drafts and reviewer-commented copies stay local (public repo).
+pipeline/report/CCIP-BR-13-Final-Report_DRAFT*.docx
+pipeline/report/MK_CCIP-BR-13-Final-Report_DRAFT*.docx
+
 # Archived site-ranking versions (script 40) and per-update copies live in the
 # data store (products/site_ranking/archive/), not here.
 pipeline/outputs/site_ranking/archive/
