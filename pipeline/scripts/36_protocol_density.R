@@ -80,14 +80,14 @@ evidence_rules <- c("discretion at A-x", "weak evidence at A-x", "weak-scar dive
 weak_class <- "weak_single_or_present_scar"
 
 # --- Inputs: 34's visits and zone ranks, 33's voyage ranking, 20b's training data ---
-ctx <- readRDS(file.path(cfg$dirs$cache, "manta_zone_context.rds"))
+ctx <- readRDS(evidence_cache(cfg, "manta_zone_context.rds"))
 tows <- ctx$tows
 vis <- ctx$vis
 guide <- ctx$guide
 tow_sites <- ctx$tow_sites
 vis$follow_up <- ctx$visit_info$follow_up[match(vis$visit, ctx$visit_info$visit)]
-scored <- as.data.frame(readRDS(file.path(cfg$dirs$cache, "deployment_validation_scored.rds")))
-dens_in <- readRDS(file.path(cfg$dirs$cache, "site_ranking_density_inputs.rds"))
+scored <- as.data.frame(readRDS(evidence_cache(cfg, "deployment_validation_scored.rds")))
+dens_in <- readRDS(evidence_cache(cfg, "site_ranking_density_inputs.rds"))
 forecast <- read_reef_forecast(cfg)
 sv <- ctx$sv
 sv$ranked <- sv$zone_combined >= 0

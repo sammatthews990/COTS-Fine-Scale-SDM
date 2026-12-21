@@ -144,7 +144,7 @@ log_message(nrow(surveyed), " unknown-reef surveys ", min(surveyed$year), "-", m
 saveRDS(list(dived = dived, reef_years = reef_years, surveyed = surveyed, forecast_median = forecast_median,
              dives = dives[, c("reef_name", "year", "survey_date", "outcome")],
              tows = tows[, c("reef_name", "year", "survey_date", "strong")]),
-        file.path(cfg$dirs$cache, "site_ranking_density_inputs.rds"))
+        evidence_cache(cfg, "site_ranking_density_inputs.rds"))
 # Scaled quotas (deployed): absolute cut-offs on P let reef density swamp the
 # within-reef order (dense reefs all A, sparse reefs none), so the product
 # instead keeps every reef's own order and shifts its class shares with its

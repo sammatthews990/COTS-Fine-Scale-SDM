@@ -1,0 +1,13 @@
+"scope","records","cut","tows","strong","negative","weak","strong_in_cut","all_tows_in_cut","strong_in_cut_random_sites","lift_vs_tow_effort","negative_outside_cut","auc_strong_vs_negative_within_reef"
+"all trial reefs","tows linked to a site","A-C (tow zone)",308,26,275,7,0.615384615384615,0.162337662337662,0.467332506203474,3.79076923076923,0.883636363636364,0.485602094240838
+"all trial reefs","tows linked to a site","A-D (dive rule)",308,26,275,7,0.653846153846154,0.415584415584416,0.69848635235732,1.57331730769231,0.603636363636364,0.485602094240838
+"Arlington","tows linked to a site","A-C (tow zone)",42,0,42,0,NA,0,NA,NA,1,NA
+"Arlington","tows linked to a site","A-D (dive rule)",42,0,42,0,NA,0.0714285714285714,NA,NA,0.928571428571429,NA
+"Briggs","tows linked to a site","A-C (tow zone)",21,10,8,3,1,0.714285714285714,0.75,1.4,0.625,1
+"Briggs","tows linked to a site","A-D (dive rule)",21,10,8,3,1,0.857142857142857,0.875,1.16666666666667,0.25,1
+"Michaelmas","tows linked to a site","A-C (tow zone)",49,3,46,0,0.666666666666667,0.244897959183673,0.44,2.72222222222222,0.782608695652174,0.655797101449275
+"Michaelmas","tows linked to a site","A-D (dive rule)",49,3,46,0,0.666666666666667,0.653061224489796,0.86,1.02083333333333,0.347826086956522,0.655797101449275
+"Milln","tows linked to a site","A-C (tow zone)",17,3,14,0,1,0.588235294117647,0.25,1.7,0.5,0.880952380952381
+"Milln","tows linked to a site","A-D (dive rule)",17,3,14,0,1,1,0.583333333333333,1,0,0.880952380952381
+"Sudbury","tows linked to a site","A-C (tow zone)",179,10,165,4,0.1,0.0726256983240224,0.258064516129032,1.37692307692308,0.927272727272727,0.436363636363636
+"Sudbury","tows linked to a site","A-D (dive rule)",179,10,165,4,0.2,0.324022346368715,0.508064516129032,0.617241379310345,0.660606060606061,0.436363636363636

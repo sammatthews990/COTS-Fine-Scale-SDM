@@ -8,8 +8,8 @@
 # of these reefs change, and does the reef density part change?
 #
 # Design (question 1): strictly forward. Classes and site order from the
-# delivered product (outputs/site_ranking/delivered_20260531/); outcomes are
-# records after cfg season_update$frozen_end, none of which the product saw.
+# archived previous version (outputs/site_ranking/archive/, script 40); outcomes are
+# records after cfg season_update$previous_end, none of which the product saw.
 # The product was made after these records (November 2026), so crews could not
 # have used it, but the dives were still directed by tows and crew choice.
 #   dives   matched to designated sites (site name, else nearest on the reef
@@ -61,7 +61,8 @@ trial <- tibble::tribble(
 # --- Classes: delivered (evidence to 31 May) and updated --------------------------
 read_v2 <- function(path) utils::read.csv(path, stringsAsFactors = FALSE) |>
   dplyr::mutate(label = reef_id(.data$reef_name), key = paste(.data$reef_name, clean_site_name(.data$site_name), sep = "||"))
-old <- read_v2(file.path(site_dir, "delivered_20260531", "cots_cull_site_priority_density_v2_2027.csv"))
+prev_dir <- file.path(site_dir, "archive", paste0("evidence_", format(su$previous_end, "%Y%m%d")))   # 40 writes it
+old <- read_v2(file.path(prev_dir, "cots_cull_site_priority_density_v2_2027.csv"))
 new <- read_v2(file.path(site_dir, "cots_cull_site_priority_density_v2_2027.csv"))
 stopifnot(setequal(old$key, new$key), all(trial$label %in% old$label))
 cmp <- old |>
@@ -84,7 +85,7 @@ site_xy <- sf::st_coordinates(suppressWarnings(sf::st_point_on_surface(sf::st_ge
 site_lab <- reef_id(sites_sf$reef_name)
 dives_all <- matched_cull_dives(cfg, sites_sf)
 dives_all$label <- reef_id(dives_all$reef_name)
-after <- function(d) d$survey_date > su$frozen_end & d$survey_date <= sr$evidence_end
+after <- function(d) d$survey_date > su$previous_end & d$survey_date <= sr$evidence_end
 dv <- dives_all[after(dives_all) & dives_all$label %in% trial$label, ]
 dv$key <- sites_sf$site_key[dv$site_row]
 dv$class_old <- cmp$class_old[match(dv$key, cmp$key)]
@@ -193,7 +194,7 @@ perf_rows <- function(d, what, g) {
 }
 dvm <- dv[!is.na(dv$class_old), ]
 twm <- tw[!is.na(tw$class_old), ]
-log_message(nrow(dv), " dives after ", su$frozen_end, " on trial reefs (", nrow(dvm), " at designated sites); ",
+log_message(nrow(dv), " dives after ", su$previous_end, " on trial reefs (", nrow(dvm), " at designated sites); ",
             nrow(tw), " tows (", nrow(twm), " within ", link_m, " m of a designated site)")
 perf_dives <- dplyr::bind_rows(perf_rows(dvm, "dives", "all trial reefs"),
                                perf_rows(dvm[!dvm$strong_tow_100m, ], "dives", "all trial reefs, no strong tow within 100 m (dive rule applies)"),
@@ -299,7 +300,7 @@ styles <- paste0(styles, "<Style id=\"z\"><LineStyle><color>ffb48246</color><wid
 placemark <- function(i) {
   desc <- paste0(
     "Priority (evidence to ", format(sr$evidence_end, "%d %b %Y"), "): <b>", reg$class_new[i], "</b><br/>",
-    "Delivered priority (evidence to ", format(su$frozen_end, "%d %b %Y"), "): ", reg$class_old[i], "<br/>",
+    "Previous priority (evidence to ", format(su$previous_end, "%d %b %Y"), "): ", reg$class_old[i], "<br/>",
     "Rank on reef: ", reg$rank_new[i], " of ", reg$sites_on_reef[i], "<br/>",
     "Reef density: ", round(100 * reg$density_new[i]), " % of dives expected problematic<br/>",
     "Last 12 months: ", esc(reg$evidence_new[i]),

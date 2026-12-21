@@ -9,3 +9,8 @@
 *.csv
 *.rds
 
+
+# Archived site-ranking versions (script 40) and per-update copies live in the
+# data store (products/site_ranking/archive/), not here.
+pipeline/outputs/site_ranking/archive/
+pipeline/outputs/site_ranking/season_update_*/

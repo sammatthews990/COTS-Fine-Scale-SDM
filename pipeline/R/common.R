@@ -65,6 +65,14 @@ verify_frozen_input <- function(path, expected_sha256 = NA_character_) {
   invisible(path)
 }
 
+# Caches built from the dive and tow records (20b, 33, 34; read by 35, 36)
+# carry a tag of the pinned inputs' checksums, so a season update never reads a
+# cache built from an older export (scripts reuse a cache when it exists).
+evidence_cache <- function(cfg, name) {
+  tag <- paste0(substr(cfg$inputs$assessment_dives$sha256, 1, 6), substr(cfg$inputs$manta_tows$sha256, 1, 6))
+  file.path(cfg$dirs$cache, sub("[.]rds$", paste0("_", tag, ".rds"), name))
+}
+
 write_table <- function(x, cfg, name) {
   path <- file.path(cfg$dirs$tables, name)
   utils::write.csv(x, path, row.names = FALSE)
