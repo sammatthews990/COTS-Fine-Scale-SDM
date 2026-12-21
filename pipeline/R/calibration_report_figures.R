@@ -7,6 +7,7 @@ build_calibration_report_figures <- function(cfg) {
   status <- system2(Sys.getenv("PYTHON", "python"), shQuote(c(
     file.path(cfg$final_dir, "scripts", "build_calibration_report_figures.py"),
     "--calibration", cal, "--projections", proj, "--adria", adria,
-    "--output", cfg$dirs$figures)))
+    "--output", cfg$dirs$figures,
+    "--scores", file.path(cfg$dirs$tables, "calibration_20261021_reef_scores.csv"))))
   if (status != 0L) stop("Calibration report figure build failed")
 }

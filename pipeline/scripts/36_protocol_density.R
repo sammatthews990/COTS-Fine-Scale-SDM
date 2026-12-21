@@ -1224,3 +1224,43 @@ print(tradeoff[!tradeoff$random & (tradeoff$zone != "none" | tradeoff$rule == "n
 print(tradeoff[tradeoff$zone %in% "none" & tradeoff$rule != "none" | is.na(tradeoff$layer),
                c("variant", "dives_avoided_pct", "high_missed", "high_missed_pct", "low_avoided_pct", "ghost_avoided_pct",
                  "ghost_per_high_missed")], n = Inf, width = Inf)
+
+# --- Field-trial design: outcomes by v2 class and season-long class test ---------------
+# Review 21 (26 November 2026). Back-tested dives (2020-2026, forward classes at
+# each dive) by chosen-layer class. The trial tests the classes on the dives crews
+# make anyway without strong evidence, scored against classes frozen at departure:
+# resampling whole voyages, how often A-B dives exceed 0.04 more often than D-E
+# dives, and how often that difference is significant (one-sided Fisher exact
+# test, 5%). Kept last so the random draws above are unchanged.
+class_cut <- function(share) dv_scores[[chosen_layer]] >= site_thr[[chosen_layer]](share, dv$year) - 1e-9
+dv_class <- ifelse(class_cut(0.2), "A", ifelse(class_cut(0.5), "B", ifelse(class_cut(0.66), "C",
+                   ifelse(class_cut(0.8), "D", "E"))))
+class_rates <- dplyr::bind_rows(lapply(c(all = "all dives", nonstrong = "without strong evidence"), function(pool) {
+  keep <- if (pool == "all dives") rep(TRUE, nrow(dv)) else dv$nonstrong
+  tibble::tibble(pool = pool, class = dv_class[keep], high = dv$high[keep], outcome = dv$outcome[keep]) |>
+    dplyr::group_by(.data$pool, .data$class) |>
+    dplyr::summarise(dives = dplyr::n(), high_share = mean(.data$high), ghost_share = mean(.data$outcome == "ghost"),
+                     low_share = mean(.data$outcome == "low"), .groups = "drop")
+}))
+write_table(class_rates, cfg, "protocol_chosen_class_rates.csv")
+print(class_rates, width = Inf)
+class_voy <- tibble::tibble(voyage = dv$voyage, class = dv_class, high = dv$high, nonstrong = dv$nonstrong) |>
+  dplyr::filter(.data$nonstrong) |>
+  dplyr::group_by(.data$voyage) |>
+  dplyr::summarise(ab_n = sum(.data$class %in% c("A", "B")), ab_high = sum(.data$class %in% c("A", "B") & .data$high),
+                   de_n = sum(.data$class %in% c("D", "E")), de_high = sum(.data$class %in% c("D", "E") & .data$high),
+                   .groups = "drop")
+class_trial <- dplyr::bind_rows(lapply(pooled_voyages, function(k) {
+  r <- vapply(seq_len(trial_reps), function(b) {
+    x <- colSums(class_voy[sample.int(nrow(class_voy), k, replace = TRUE), -1])
+    both <- x[["ab_n"]] > 0 && x[["de_n"]] > 0
+    higher <- both && x[["ab_high"]] / x[["ab_n"]] > x[["de_high"]] / x[["de_n"]]
+    sig <- both && stats::fisher.test(matrix(c(x[["ab_high"]], x[["ab_n"]] - x[["ab_high"]], x[["de_high"]],
+                                               x[["de_n"]] - x[["de_high"]]), 2), alternative = "greater")$p.value < 0.05
+    c(both, higher, sig, x[["ab_n"]], x[["de_n"]])
+  }, numeric(5))
+  tibble::tibble(voyages = k, p_both_groups = mean(r[1, ]), p_ab_higher = mean(r[2, ]), p_significant = mean(r[3, ]),
+                 ab_dives_median = stats::median(r[4, ]), de_dives_median = stats::median(r[5, ]))
+}))
+write_table(class_trial, cfg, "protocol_chosen_class_trial_power.csv")
+print(class_trial, width = Inf)

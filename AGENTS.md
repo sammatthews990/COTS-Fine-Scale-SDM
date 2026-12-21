@@ -106,6 +106,14 @@ of effort.
   identify irruption years better. Yonge, Carter and No Name had false outbreaks
   until the wave-exposure term, which was designed from those records, so they
   check that design and are not validation. Keep that distinction in any text.
+  Since 26 November the report scores all nine reefs. The metrics are
+  irruptions matched within ±1 year, false irruptions, AUC, MAE, bias, and peak
+  timing and height. Log-scale skill was dropped because it over-weights zero
+  manta counts. The baselines are the regional mean and a
+  leave-one-out regional mean.
+  - Timing is close.
+  - MAE is above the baseline's on the calibration reefs, because the model
+    holds excess COTS between irruptions.
 - **Deployment-realistic validation (script 33, 30 October).** Forward in
   time, with every reef's own history in training. The combined ranking gains
   little from that, but refreshing the evidence to each voyage's departure

@@ -9,3 +9,7 @@
 *.csv
 *.rds
 
+
+# GBRF final-report drafts and reviewer-commented copies stay local (public repo).
+pipeline/report/CCIP-BR-13-Final-Report_DRAFT*.docx
+pipeline/report/MK_CCIP-BR-13-Final-Report_DRAFT*.docx

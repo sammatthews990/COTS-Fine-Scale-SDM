@@ -150,8 +150,14 @@ Summary, Context and Methods comments (integrated 25 November; see
 `reviews/technical_report_review_16_response.md`). Review 17 holds the author's
 Methods and Results comments (integrated 26 November; see
 `reviews/technical_report_review_17_response.md`). Review 18 (Discussion density, integrated 26 November; see
-`reviews/technical_report_review_18_response.md`) is done; review 19 is the current copy
-for feedback. Main-body tables are exported with the template's Table Grid2 borders and
+`reviews/technical_report_review_18_response.md`) is done; review 19 (integrated 26 November; see
+`reviews/technical_report_review_19_response.md`) is done; review 20 (integrated 26 November; see
+`reviews/technical_report_review_20_response.md`) is done; review 21 is the current copy
+for feedback. The appendices were cut from about 11,500 to about 7,400 words on 26
+November; removed and trimmed text is kept in `technical_report_archived_sections.qmd`
+(and .docx), outside the submitted report. All data tables, including appendix tables,
+carry Table Grid2 borders. Appendix captions are numbered by appendix (Table A1, Figure C1) with
+per-appendix SEQ fields; reference entries carry 6 pt after and 1.15 line spacing. Main-body tables are exported with the template's Table Grid2 borders and
 fitted to the portrait width (author request, review 17); the author allowed a fifth
 Results display in review 18 (the checker now accepts 2–5). The Methods heading "Engagement with Rights-holders and Management
 Stakeholders" is fixed by the template and asserted by the checker; keep it even if a

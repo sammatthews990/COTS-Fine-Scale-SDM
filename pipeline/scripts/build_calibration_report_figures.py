@@ -25,7 +25,29 @@ def checked(path, expected):
     return path
 
 
-def reflow_supplements(a, meta, tr, obs):
+def score_label(ax, scores, reef, size=7.5):
+    """Per-reef manta scores from script 25; baselines are in the report table."""
+    row = scores[scores.reef == reef]
+    if row.empty:
+        return
+    r = row.iloc[0]
+    minus = lambda x: f"{x:+.2f}".replace("-", "−")
+    if r.obs_irruption_years > 0:
+        text = (f"Irruptions hit {r.hits_model}/{r.obs_irruption_years}, false {r.false_model}\n"
+                f"AUC {r.auc_model:.2f}, MAE {r.mae_model:.2f}, bias {minus(r.bias_model)}")
+    else:
+        text = f"False irruptions {r.false_model}\nMAE {r.mae_model:.2f}, bias {minus(r.bias_model)}"
+    ax.text(.985, .97, text, transform=ax.transAxes, ha="right", va="top", fontsize=size,
+            color="#1f1e1d", linespacing=1.25,
+            bbox=dict(facecolor="white", edgecolor="none", alpha=.85, pad=1.2), zorder=7)
+
+
+def headroom(ax, factor=1.45):
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(0, hi * factor)
+
+
+def reflow_supplements(a, meta, tr, obs, scores):
     """Replot source summaries at portrait width with readable eight-point type."""
     # Project colour key: sky blue without, vermillion with recorded culling.
     colors = ("#56B4E9", "#D55E00")
@@ -96,6 +118,9 @@ def reflow_supplements(a, meta, tr, obs):
         tag(ax, i, reef.replace(" Reef", ""))
         ax.set(xlim=(1991.5, 2026.5), xlabel="Year", ylabel="COTS per manta tow")
         ax.set_ylim(bottom=0)
+        if oname:
+            headroom(ax)
+            score_label(ax, scores, reef)
         ax.set_xticks([1995, 2005, 2015, 2025])
     fig.legend(handles=cal_legend + [Line2D([], [], color="#1f1e1d", marker="o", linestyle="none", label="LTMP manta"),
                Line2D([], [], color="gray", linestyle=":", label="0.22 COTS per tow")],
@@ -184,10 +209,12 @@ def reflow_supplements(a, meta, tr, obs):
 
 def main():
     parser = argparse.ArgumentParser()
-    for key in ("calibration", "projections", "adria", "output"):
+    for key in ("calibration", "projections", "adria", "output", "scores"):
         parser.add_argument("--" + key, type=Path, required=True)
     a = parser.parse_args()
     meta = json.loads(a.calibration.read_text())
+    scores = pd.read_csv(a.scores)
+    coral_scores = pd.read_csv(a.scores.with_name("calibration_20261021_coral_scores.csv"))
     for mpath in (a.calibration, a.projections):
         m = json.loads(mpath.read_text())
         for name, sha in m["outputs"].items():
@@ -226,6 +253,8 @@ def main():
                 ax.scatter(o.index, o, color="#1f1e1d", s=10, zorder=5)
                 ax.axhline(.22, color="#898781", linestyle=":", linewidth=.8)
                 ax.set_ylim(bottom=0)
+                headroom(ax, 1.35)
+                score_label(ax, scores, reef, size=8)
             else:
                 m = manta[manta.reef_name == oname].sort_values("report_year")
                 ax.errorbar(m.report_year, m["median"], yerr=[m["median"]-m.lower, m.upper-m["median"]],
@@ -233,6 +262,11 @@ def main():
                 ph = photo[photo.domain_name == oname].groupby("report_year")["median"].mean()
                 ax.scatter(ph.index, ph, color=orange, marker="D", s=12, zorder=6)
                 ax.set_ylim(0, .8)
+                c = coral_scores[coral_scores.reef == reef].iloc[0]
+                sign = lambda x: f"{x:+.2f}".replace("-", "−")
+                ax.text(.985, .97, f"MAE {c.mae_model:.2f}, rank {c.spearman_model:.2f}, bias {sign(c.bias_model)}",
+                        transform=ax.transAxes, ha="right", va="top", fontsize=8, color="#1f1e1d",
+                        bbox=dict(facecolor="white", edgecolor="none", alpha=.85, pad=1.2), zorder=7)
             ax.set_title(rf"$\bf{{{chr(97 + row*2 + col)}}}$  {reef.replace(' Reef', '')}", loc="left", pad=3)
             ax.set_xlim(1991.5, 2026.5)
             ax.set_xticks([1995, 2005, 2015, 2025])
@@ -253,7 +287,7 @@ def main():
     for ext in ("png", "pdf"):
         fig.savefig(a.output / f"fig22_metacommunity_cots_coral.{ext}", dpi=300, facecolor="white")
     plt.close(fig)
-    reflow_supplements(a, meta, tr, obs)
+    reflow_supplements(a, meta, tr, obs, scores)
     print("Built combined calibration figure and five portrait supplementary figures (PNG/PDF).")
 
 

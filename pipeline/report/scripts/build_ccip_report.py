@@ -177,9 +177,14 @@ def build(template:Path,content:Path,output:Path,audit:Path,metadata:Path|None=N
     source_bullet=next(p for p in source_nodes if p.tagName=='w:p' and style_of(p)=='ListBullet')
     maxbookmark=max([int(n.getAttribute('w:id')) for n in nodes(doc,'w:bookmarkStart')]+[0])+100
     bookmark_ids={};caption_counts={'Figure':0,'Table':0};caption_bookmarks={}
+    # Appendix captions are labelled by appendix (Figure C1, Table D2), as the
+    # author asked in review 19; main-body captions keep 1, 2, 3 ...
+    caption_labels={};current_appendix=None;appendix_counts={}
     def normalize_paragraph(p,in_table=False,is_header=False):
-        nonlocal maxbookmark
+        nonlocal maxbookmark,current_appendix
         oldstyle=style_of(p)
+        appendix_match=re.match(r'^Appendix ([A-Z]):',text(p).strip())
+        if appendix_match and not in_table:current_appendix=appendix_match.group(1)
         oldpr=first(p,'w:pPr');oldnum=first(oldpr,'w:numPr') if oldpr else None
         heading=oldstyle in ('Heading1','Heading2','Heading3','Heading4','Heading5','Heading6')
         title=text(p).strip()
@@ -205,6 +210,9 @@ def build(template:Path,content:Path,output:Path,audit:Path,metadata:Path|None=N
             # Keep emphasis, links, scripts and native equation properties.
             for tag in ['w:rFonts','w:sz','w:szCs','w:color','w:highlight']:
                 for x in children(rpr,tag):remove(x)
+        if newstyle in ('Bibliography','CSLParagraph'):
+            # Reference list: 6 pt after, 1.15 lines (author's setting, review 19).
+            pp.appendChild(el(doc,'w:spacing',{'w:after':'120','w:line':'276','w:lineRule':'auto'}))
         if nodes(p,'m:oMath') or nodes(p,'m:oMathPara'):
             pp.appendChild(el(doc,'w:spacing',{'w:line':280,'w:lineRule':'atLeast'}))
         if picture:
@@ -238,7 +246,15 @@ def build(template:Path,content:Path,output:Path,audit:Path,metadata:Path|None=N
             name=f'ccip{kind}{num}';caption_bookmarks[(kind,num)]=name
             maxbookmark+=1;bid=str(maxbookmark)
             prefix=[run(doc,kind+' '),el(doc,'w:bookmarkStart',{'w:id':bid,'w:name':name})]
-            prefix+=field_runs(doc,f'SEQ {kind} \\* ARABIC',str(num))
+            if current_appendix:
+                key=(kind,current_appendix);appendix_counts[key]=appendix_counts.get(key,0)+1
+                label=f'{current_appendix}{appendix_counts[key]}'
+                prefix+=[run(doc,current_appendix)]
+                prefix+=field_runs(doc,f'SEQ {kind}{current_appendix} \\* ARABIC',str(appendix_counts[key]))
+            else:
+                label=str(num)
+                prefix+=field_runs(doc,f'SEQ {kind} \\* ARABIC',str(num))
+            caption_labels[(kind,num)]=label
             prefix+=[el(doc,'w:bookmarkEnd',{'w:id':bid}),run(doc,': ')]
             before=next((x for x in p.childNodes if x is not pp),None)
             for x in prefix:p.insertBefore(x,before)
@@ -339,7 +355,7 @@ def build(template:Path,content:Path,output:Path,audit:Path,metadata:Path|None=N
             match=re.search(r'(\d+)$',display) if kind else None
             if match and (kind,int(match.group(1))) in caption_bookmarks:
                 num=int(match.group(1));prefix=display[:match.start()]
-                repl=([run(doc,prefix)] if prefix else [])+field_runs(doc,f'REF {caption_bookmarks[(kind,num)]} \\h',str(num),'Hyperlink')
+                repl=([run(doc,prefix)] if prefix else [])+field_runs(doc,f'REF {caption_bookmarks[(kind,num)]} \\h',caption_labels[(kind,num)],'Hyperlink')
                 for n in repl:h.parentNode.insertBefore(n,h)
                 remove(h)
 
@@ -484,12 +500,14 @@ def build(template:Path,content:Path,output:Path,audit:Path,metadata:Path|None=N
             while children(body) and children(body)[-1].tagName=='w:p' and nodes(children(body)[-1],'w:br') and not text(children(body)[-1]).strip():remove(children(body)[-1])
             body.appendChild(el(doc,'w:bookmarkEnd',main_mark))
             body.appendChild(section_paragraph(doc,main_section));in_appendix=True
-        if e.tagName=='w:tbl' and not in_appendix:
-            # Main-body tables carry the template's full grid (Table Grid2),
-            # as the author set in review 17.
+        if e.tagName=='w:tbl':
+            # Every data table carries the template's full grid (Table Grid2),
+            # as the author set in reviews 17 and 20.
             tp=first(e,'w:tblPr')
             if tp is not None and first(tp,'w:tblStyle') is None:
                 tp.insertBefore(el(doc,'w:tblStyle',{'w:val':'TableGrid2'}),tp.firstChild)
+        if e.tagName=='w:tbl' and not in_appendix:
+            tp=first(e,'w:tblPr')
             # Main-body pages are portrait, so even a six-column table must fit
             # the portrait text width rather than the landscape one.
             tw=first(tp,'w:tblW') if tp is not None else None

@@ -1043,6 +1043,7 @@ Rscript pipeline/scripts/35_protocol_statistics.R        # proposed protocol: di
 Rscript pipeline/scripts/36_protocol_density.R           # protocol under density-aware classes; alternative densities and site-level layers, v2 (~30 min; needs 20b, 33, 34)
 Rscript pipeline/scripts/37_site_ranking_density_v2_2027.R # density-aware v2 product: CSV + KMZ (needs 36); then rerun 21 to add exploration zones to its KMZ
 Rscript pipeline/scripts/38_habitat_predictor_table.R    # predictor table (Frontiers Table S1) and habitat-model training sizes and settings (~1 min)
+Rscript pipeline/scripts/41_field_trial_brief_maps.R     # field-trial brief maps, Briggs + Sudbury (needs 37 -> 21; rerun after each class refresh; --ranking_dir/--tows/--links/--evidence_end/--tag for a season update)
 Rscript pipeline/scripts/07_build_report_figures.R      # last: uses outputs of 06-21
 ```
 
@@ -1149,6 +1150,35 @@ calibration reefs). Martin and Linnet are the more independent check. Yonge,
 Carter and No Name informed the wave-exposure settlement term, after false
 outbreaks in the 19 October audit (COTSMod-Calibration
 `store/runs/20261019T_04_extra_reefs_w2_1991_v1`), so they check its design only.
+
+Review 21 (26 November 2026) replaced MAE, Spearman and TSS in the report with
+`calibration_20261021_reef_scores.csv`, which covers all nine reefs (the four
+calibration reefs in sample) and adds a leave-one-out regional baseline. The
+metrics are:
+- irruption years (≥ 0.22 COTS/tow) matched within ±1 year, and false
+  irruption years;
+- AUC for ranking irruption years above quiet years;
+- MAE and bias in COTS per tow. Log-scale skill was tried first and dropped:
+  it over-weights zero manta counts, which are weak evidence of absence at
+  low densities (MacNeil et al. 2016).
+- peak timing and height (from the source peak summary).
+
+Scores are printed on the manta panels of Figures 22 and 24 (Tables E1–E2 in
+the report). Results:
+- Timing is close: 14 of 16 calibration-reef irruption years were matched, and
+  peaks fell within two years of observed peaks.
+- MAE exceeds the leave-one-out baseline's on the calibration reefs, mostly
+  because the model holds 0.09–0.22 COTS/tow in quiet years.
+- Martin: MAE below the baseline's. Linnet: slightly above. Bias is small
+  on both.
+- Linnet beats the baseline on AUC and false irruptions; Martin does not.
+- Coral cover on the calibration reefs, from `calibration_20261021_coral_scores.csv`
+  (scored against LTMP manta medians by report year, with a leave-one-out
+  baseline):
+  - MAE is close to the baseline's, but Spearman rank correlation is weaker.
+  - Bias runs from −0.07 to +0.14; modelled cover is relative to habitable
+    area.
+  - These scores are on the coral panels of Figure 22.
 ADRIA base revision was `1d18e8bef3dca1ab33ad9b1add7548e2fffc27ea`, with local
 uncommitted projection changes. SALAD/cull inputs remain in the sibling worktree;
 derived figures are for local report review, with publication permissions to
@@ -1811,6 +1841,20 @@ against the same tows at other positions and 9-on-3-off blocks
 (`protocol_chosen_zone_baseline.csv`). It runs after every earlier random draw,
 so existing tables are unchanged. `07 --workflow_figures_only=1` rebuilds fig17,
 fig22 and fig23, which show these settings.
+
+**Field-trial design (26 November 2026, review 21).** A final block of 36
+supports the report's Appendix D trial plan; a rerun left every earlier table
+unchanged.
+- `protocol_chosen_class_rates.csv`: outcomes of back-tested dives by v2
+  class. Among dives without strong evidence, the share above 0.04 falls from
+  39 % in A to 6 % in E, and the ghost share rises from 7 % to 52 %.
+- `protocol_chosen_class_trial_power.csv`: tests the classes on the dives
+  crews make anyway without strong evidence. Whole voyages are resampled, and
+  A–B is compared with D–E using a one-sided Fisher test. Designed probe
+  dives at random sites were considered and dropped at the author's request:
+  the classes are only used on dives crews already choose, and probes were
+  unlikely to be done every voyage. The trial therefore cannot show what
+  never-dived sites hold.
 
 Outputs: `protocol_density_statistics.csv` (every rule set, both scopes, CIs),
 `_differences.csv` (paired), `_tradeoff.csv` (compact), `_zone_size.csv`,
