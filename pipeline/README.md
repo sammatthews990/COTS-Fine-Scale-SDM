@@ -1046,7 +1046,7 @@ Rscript pipeline/scripts/34_manta_zone_strategy.R        # option A: tow the zon
 Rscript pipeline/scripts/35_protocol_statistics.R        # proposed protocol: dive rule, zone, trial planning (~3 min; needs 34)
 Rscript pipeline/scripts/36_protocol_density.R           # protocol under density-aware classes; alternative densities and site-level layers, v2 (~30 min; needs 20b, 33, 34)
 Rscript pipeline/scripts/37_site_ranking_density_v2_2027.R # density-aware v2 product: CSV + KMZ (needs 36); then rerun 21 to add exploration zones to its KMZ
-Rscript pipeline/scripts/38_habitat_predictor_table.R    # predictor table (Frontiers Table S1) and habitat-model training sizes and settings (~1 min)
+Rscript pipeline/scripts/42_habitat_predictor_table.R    # predictor table (Frontiers Table S1) and habitat-model training sizes and settings (~1 min)
 Rscript pipeline/scripts/41_field_trial_brief_maps.R     # field-trial brief maps, Briggs + Sudbury (needs 37 -> 21; rerun after each class refresh; --ranking_dir/--tows/--links/--evidence_end/--tag for a season update)
 Rscript pipeline/scripts/07_build_report_figures.R      # last: uses outputs of 06-21
 ```
