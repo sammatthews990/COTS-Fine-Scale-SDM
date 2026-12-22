@@ -1,0 +1,10 @@
+"comparison","spearman"
+"reef off-reef supply: constant vs population-weighted",0.995783152571695
+"reef off-reef supply: outbreak-prediction vs manta-density weights",0.990119103067403
+"reef export (edge-adjusted): outbreak-prediction vs manta-density weights",0.829022223700845
+"reef off-reef supply: population-weighted, raw vs edge-adjusted",0.967936988488922
+"reef export: per larva vs population-weighted (edge-adjusted)",0.307863131279526
+"reef self-retention vs reef area",0.634782409805771
+"site off-reef supply within reefs: hydrodynamic vs distance control (median reef rho)",0.179130434782609
+"site off-reef supply within reefs: constant vs population-weighted (median reef rho)",0.998712998712999
+"site off-reef supply vs site area (all sites)",-0.137435646628591

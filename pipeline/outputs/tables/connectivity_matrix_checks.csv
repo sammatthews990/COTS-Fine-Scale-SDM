@@ -1,0 +1,2 @@
+"n_sites","n_reefs","lat_min","lat_max","domain_length_km","settle_success_median","settle_success_min","settle_success_max","share_same_site","share_same_reef","links_nonzero","dispersal_km_p50","dispersal_km_p75","dispersal_km_p90","dispersal_km_p95","mean_displacement_north_km","mean_displacement_east_km"
+2895,113,-15.75666,-14.305426,160.38943935,0.05921646394,0.0052937667,0.10795622196,0.000832693778301191,0.0530778078103639,0.839928409711223,34.1863270157151,63.511396600253,96.0572762616256,111.612749373863,-26.8994117560363,6.6006792346387

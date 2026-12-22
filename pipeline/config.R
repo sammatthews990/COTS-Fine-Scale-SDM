@@ -42,7 +42,8 @@ final_config <- function(final_dir) {
     # each zip input into its folder when the folder is missing.
     unpack = list(
       adria_snapshot = adria_dir,
-      manta_workbook_zip = file.path(final_dir, "cache", "unpacked", "manta_workbook")
+      manta_workbook_zip = file.path(final_dir, "cache", "unpacked", "manta_workbook"),
+      connectivity_subreefs_zip = file.path(final_dir, "cache", "unpacked", "fngbr_subreefs")
     ),
     dirs = list(
       outputs = outputs,
@@ -341,7 +342,48 @@ final_config <- function(final_dir) {
       footprint_links_frozen_20260529 = list(
         path = file.path(data_root, "frozen/hmsc_v3/footprint_links_120m.rds"),
         sha256 = "8aad8b68a79b5b8d8ab67357037e04ae7cb008e68a3cea0c10be5b7d9a8c61dd"
+      ),
+      # Fine-scale larval connectivity (O. Stewart, QUT, 21 December 2026):
+      # unweighted mean of the 120 release-time matrices of the 2022-23
+      # spawning season, rows = source sub-reef, columns = destination, in
+      # indexV2 order of the sub-reef shapefile below. Values are in percent
+      # (rows sum to 0.5-10.8; /100 reproduces Owen's out- and in-strength
+      # maps). Read by 43.
+      connectivity_matrix = list(
+        path = file.path(data_root, "raw/fine_scale_connectivity/conMatFngbrTc9(in).csv"),
+        sha256 = "be1462285751d29bc55f0c3dca4edcb59eba1a3a90a39bb5eb786b2a50e1efb5"
+      ),
+      # The 2,895 sub-reef sites (indexV2) of the matrix; LL and UTM (zone 55S)
+      # shapefiles, unpacked to cache/unpacked/fngbr_subreefs.
+      connectivity_subreefs_zip = list(
+        path = file.path(data_root, "raw/fine_scale_connectivity/farNorthGbrSubreefsV2.zip"),
+        sha256 = "8c7dba0996a6cfcd15543be290bcf3618534cf3552adc0da1c13248064a03e4d"
       )
+    ),
+
+    # Fine-scale connectivity appraisal (43). One season's matrix; every
+    # metric is descriptive. Production per site = area x reef 2022-23 outbreak
+    # probability (manta density as sensitivity); communities use constant density.
+    connectivity = list(
+      matrix_scale = 0.01,                   # file is in percent
+      spawn_window = as.Date(c("2022-06-01", "2023-05-31")),  # tows describing the 2022-23 spawners
+      settle_years = 2024:2026,              # dives 1.5-3.5 years after settlement
+      bin_km = 5,                            # along-shelf bins for the edge-truncation estimate
+      infomap_runs = 200,                    # perturbed matrices for community stability
+      core_gammas = c(1.2, 1.3, 1.4),        # resolutions where full partitions lose stability; cores from their averaged co-assignment
+      core_co = 0.6,                         # min mean co-assignment of a core member with the rest of its core
+      min_core_reefs = 5,                    # smallest core reported
+      profile_runs = 25,                     # perturbed runs per gamma in the resolution scan
+      site_scan_gammas = seq(0.6, 2, by = 0.2),  # site-level resolution scan
+      site_profile_runs = 5,                 # perturbed runs per gamma in the site scan (each run ~10 s)
+      site_runs = 30,                        # perturbed runs for site-level groups and per core gamma
+      site_null_runs = 10,                   # perturbed distance-only runs per core gamma
+      site_core_gammas = c(1.4, 1.6, 1.8),   # site-level resolutions where partitions lose stability (scan, 22 Dec)
+      min_core_sites = 20,                   # smallest site-level core reported
+      perturb_cv = 1,                        # lognormal noise on each link (between-release scale)
+      min_reef_sites = 5,                    # reefs with fewer sites skip within-reef summaries
+      prior_tows = 10,                       # shrinkage of towed reef density toward the hindcast-calibrated value
+      bootstrap = 1000
     ),
 
     legacy = list(

@@ -1048,6 +1048,7 @@ Rscript pipeline/scripts/36_protocol_density.R           # protocol under densit
 Rscript pipeline/scripts/37_site_ranking_density_v2_2027.R # density-aware v2 product: CSV + KMZ (needs 36); then rerun 21 to add exploration zones to its KMZ
 Rscript pipeline/scripts/42_habitat_predictor_table.R    # predictor table (Frontiers Table S1) and habitat-model training sizes and settings (~1 min)
 Rscript pipeline/scripts/41_field_trial_brief_maps.R     # field-trial brief maps, Briggs + Sudbury (needs 37 -> 21; rerun after each class refresh; --ranking_dir/--tows/--links/--evidence_end/--tag for a season update)
+Rscript pipeline/scripts/43_fine_scale_connectivity.R   # fine-scale connectivity appraisal: edge truncation, weighted supply, site- and reef-level communities, COTS link; conn_* figures (~45 min first run, ~3 min once site clusters are cached)
 Rscript pipeline/scripts/07_build_report_figures.R      # last: uses outputs of 06-21
 ```
 
@@ -2234,3 +2235,243 @@ XGBoost Reef Guide model and the weighted ensemble on 1,535 2025 cull dives
   (RG + year, clean fallback). The old curve reflects between-reef
   differences and in-sample site memory, which the ranking now takes from
   dive and tow history explicitly. No better habitat map is being missed.
+
+## Fine-scale larval connectivity, first appraisal (43) — 21 December 2026
+
+Input: O. Stewart's (QUT) 2022–23 matrix, the unweighted mean of 120
+release-time matrices over 2,895 sub-reef sites (113 reefs, −14.31 to −15.76,
+160 km along shelf), with the sub-reef shapefile. Both pinned in `config.R`
+(`connectivity_matrix`, `connectivity_subreefs_zip`). The CSV is in percent
+(confirmed by Sam, 21 December); the script scales it by 0.01.
+
+The analysis follows the three caveats agreed with Owen on 21 December:
+domain-edge loss, supply only meaningful when weighted by source population,
+and clusters as a visual rather than a management unit. Decisions taken the
+same day:
+- No reef population estimates exist. "Population" means the outbreak
+  predictions.
+- The domain cannot be extended.
+- Estimating supply from beyond the domain with the GBR-wide reef-level
+  matrices was judged a step too far for now.
+
+**Matrix.** Median settlement success is 5.9 % of released larvae. Only 5.3 %
+of settlement is on the source reef. Dispersal is broad: half of settlement
+lies within 34 km and 95 % within 112 km, and the mean drift is 27 km south.
+77 % of a site's settlement is south of it.
+
+**Domain edge (caveat 1).** The kernel is wide compared with the domain, so
+the edge effect reaches about halfway across it rather than a narrow band.
+Each site's truncated share was estimated from the along-shelf kernel seen by
+sites for which that displacement stays inside the domain
+(`connectivity_edge_kernels.csv`, `conn_edge_truncation.png`). This assumes
+that reef layout and production beyond the limits resemble those inside.
+- *Out-strength.* Sites south of −15.4 are estimated to lose 50–75 % of
+  their settlement beyond the southern limit.
+- *In-strength.* Sites north of −14.9, including the Lizard group, miss
+  35–85 % of their supply from north of the northern limit.
+- Owen's north and south out- and in-strength lows are therefore mostly
+  artefacts. Edge-adjusted metrics are in the tables, and reefs with more
+  than half estimated beyond the domain are marked × on the maps.
+- Lizard loses little of its own output to the edge (about 15 %), but its
+  supply is roughly halved by the northern limit. With no domain extension,
+  Lizard supply and Lizard cluster results stay qualified.
+
+**Source populations (caveat 2).**
+- *Primary weighting.* Production is site area × the reef's 2022–23 hindcast
+  outbreak probability (Stewart et al. 2026 hybrid model), as Owen suggested.
+  This makes it a relative production index, not a larval count.
+- *Sensitivity weighting.* Manta COTS per tow, June 2022 to May 2023, shrunk
+  toward a hindcast-calibrated value (10-tow prior; untowed reefs take the
+  calibrated hindcast). Only 32 of 113 reefs were towed, so the hindcast fills
+  65 % of production even here. Outbreak probability and manta density
+  correlate at ρ 0.82 across reefs.
+- *Effect.*
+  - Weighting barely changes where larvae arrive. Reef supply: constant vs
+    outbreak-weighted ρ 0.996; outbreak vs manta ρ 0.99.
+  - It reorders which reefs matter as sources. Export per larva vs
+    outbreak-weighted export ρ 0.31; outbreak vs manta weights ρ 0.83.
+  - Owen's point holds: out-strength alone is not a source ranking.
+- *Top exporters* (outbreak-weighted, edge-adjusted): Williamson, Lark,
+  Osterlund, U/N 15-043, Mackay and Jewell. All are edge-affected.
+
+**Self-retention.** Reef self-retention is at most 1 % of released larvae
+(Lark, Osterlund) and rises with reef size (ρ 0.63). For their size, small
+inner-shelf reefs retain most: Low Wooded, Gubbins, Three Islands and
+Strickland. Self-recruitment, the share of a reef's outbreak-weighted settlers
+that it produced, is highest at Waining (36 %), Jewell (31 %), Williamson
+(18 %) and Eyrie (16 %).
+
+**Supply from other reefs, within reefs (Sam's request 2).** Same-reef
+sources are excluded and supply is per unit area. On all 83 reefs with five
+or more sites, the hydrodynamic matrix concentrates supply more than the
+distance-only control (an isotropic kernel fitted to this matrix, with the
+same source totals). The concentration is modest: the top 20 % of reef area
+receives a median 27 % of supply (control 20 %). The two disagree on which
+sites (median within-reef ρ 0.18). The hydrodynamic model favours reef rims
+and fronts over lagoon interiors (`conn_within_reef_supply.png`). That is
+partly the settlement rule, which settles larvae in the first polygon they
+enter, so rim polygons intercept them; it is not only currents.
+
+**Communities (caveat 3).** Clustering is done on the 2,895 sites, so no reef
+is forced to stay whole; the reef-level version (sites summed into reefs
+first) is kept as a comparison.
+- *Method.* Louvain modularity finds sets of sites that exchange more larvae
+  with each other than expected from how connected each site is overall.
+  Exchange is measured as connection intensity: settlers per m² of
+  destination per larva released, symmetrised, at constant density, so the
+  clusters describe the currents, not the 2022–23 outbreak.
+- *Choosing the scale.* The number of clusters is not imposed. The resolution
+  (γ) is scanned, and partitions count only if they stay the same when the
+  links are perturbed (lognormal noise, CV 1).
+  - *Groups*: γ = 1; every site assigned.
+  - *Cores*: consensus clustering (Lancichinetti & Fortunato 2012) over
+    γ 1.4–1.8, where site partitions lose stability. Each consensus group is
+    trimmed until every member clusters with the rest in at least 60 % of
+    runs, keeping cores of 20 or more sites. Sites outside a core have no
+    consistent finer group.
+- *Speed.* Keeping only each site's strongest links changed the partitions
+  (ARI 0.4–0.5 against the full graph), so the full graph is used. The
+  site-level runs take about 45 minutes and are cached
+  (`cache/connectivity_site_clusters_<sha8>.rds`); they rerun only if the
+  matrix or the `site_*` settings in `config.R` change.
+- *Metrics for every unit* (marine connectivity literature):
+  - *Coherence ratio* (Rossi et al. 2014): the share of a unit's settling
+    larvae that settle inside it. Also edge-adjusted, adding the estimated
+    settlement lost beyond the domain.
+  - *Same members under the distance control*: tests whether the currents,
+    not proximity, hold a unit together.
+  - *Self-recruitment*: the share of a unit's settlers produced inside it.
+  - *Stability*: mean co-assignment within the unit.
+  - *Reef level only*: Jacobi et al. (2012) split and the participation
+    coefficient (Guimerà & Amaral 2005).
+- *Infomap.* Directed Infomap (reef level) finds one module for the
+  hydrodynamic matrix and for the distance control: at season scale the
+  domain is one larval pool.
+
+Figures: `conn_communities.png` (site level: a groups, b cores, c metrics),
+`conn_communities_reef_level.png` (the same at reef level),
+`conn_cluster_resolution.png` (both resolution scans).
+
+Tables:
+- site level: `connectivity_site_communities.csv`,
+  `connectivity_site_cluster_metrics.csv`,
+  `connectivity_site_cluster_resolution.csv`,
+  `connectivity_site_community_check.csv`, and
+  `connectivity_reef_site_groups.csv` (each reef's majority group and split
+  flag);
+- reef level: `connectivity_cluster_metrics.csv`,
+  `connectivity_communities.csv`, `connectivity_cluster_resolution.csv`,
+  `connectivity_cluster_cores_sensitivity.csv`,
+  `connectivity_cluster_flux.csv`, `connectivity_cluster_jacobi_profile.csv`
+  and `connectivity_community_check.csv`.
+
+**Results, site level.**
+- *Reefs stay whole without being forced.* Being on the same reef gives no
+  connectivity bonus: same-reef site pairs exchange no more larvae than
+  other-reef pairs at the same distance (1.2× at 0–1 km, 0.7–0.9× at
+  1–10 km). Yet at γ = 1 only 6 reefs with 5 or more sites have less than
+  90 % of their sites in one group: Day, Forrester, Pasco, Vicki Harriott,
+  Ribbon No 2 (No 1) and U/N 14-142. Reefs are small next to the groups.
+- *Resolution scan.*
+  - 2 groups at γ 0.8 and 4 at γ 1.0. γ 1.2–1.4 adds only small fragments
+    (5–7 clusters of 20 or more sites).
+  - Stability is 0.86 at γ 0.8 and 0.87–0.94 at γ 1.2–1.4, and falls to
+    0.42–0.67 at γ 1.6–2.0.
+  - At γ 1.0 the median ARI is 0.66 over 30 runs (0.44 over the scan's 5):
+    two near-equal partitions compete along one boundary. Within-group
+    co-assignment is still 0.79–0.99.
+  - Coherence beats the distance control by 2–5 points at every γ.
+- *Groups (γ = 1).*
+
+| Group | Sites (reefs) | Coherence | Distance only | Self-recruitment |
+|---|---|---|---|---|
+| 1 Outer barrier, Howick and northern outer reefs | 1,265 (56) | 44 % | 57 % | 63 % |
+| 2 Lizard and the northern inner/mid-shelf | 469 (29) | 27 % | 19 % | 32 % |
+| 3 Central mid-shelf (Mackay, Lark, Williamson) | 524 (22) | 45 % | 30 % | 38 % |
+| 4 Southern inner/mid-shelf (Osterlund, Cairns Reef, Emily, Egret, Hope Islands) | 637 (20) | 60 % | 39 % | 44 % |
+
+  - Three groups are held together by the currents more than by distance;
+    the outer barrier group is not.
+  - Edge-adjusted coherence is 21–31 %.
+  - The site groups agree only partly with the reef-level groups (ARI 0.42).
+    The reef-level group that joined Lizard with Hope Islands does not appear.
+- *Cores.* 1,612 of 2,895 sites (70 reefs) fall in five cores:
+  - *Core E, the southern inner-shelf retention zone.* Osterlund, Cairns
+    Reef, Emily, U/N 15-043, Egret and Hope Islands (East): 551 sites,
+    14 reefs, about 40 km across.
+    - Coherence 56 % vs 37 % for distance; co-assignment 0.84.
+    - It is the robust current-driven structure in the matrix. Its southern
+      end is edge-affected (edge-adjusted coherence 21 %).
+  - *Core B, the Lizard group.* Lizard lagoon, Rocky Islets, Helsdon and
+    Eyrie (297 sites, 20 reefs): coherence 21 % vs 14 %. Modest, and its
+    supply is roughly halved by the northern domain limit.
+  - *Core A, the northern outer reefs and Howick group* (692 sites, 32 reefs):
+    coherence 28 % vs 38 %, so proximity, not currents.
+  - *Cores C and D.* 25 scattered sites on Ribbons 2–10, and 47 sites on
+    Vicki Harriott and Irene. Coherence 1–7 %: these are poorly connected
+    sites that keep landing together, not retention units.
+  - *Distance control.* It yields nine cores, including one around
+    Osterlund–Cairns Reef (coherence 36 %). Core E therefore partly reflects
+    proximity, but it holds half as much again of its larvae as the distance
+    kernel predicts for the same sites (56 % vs 37 %).
+
+**Reef level (comparison).** With sites summed into reefs first:
+- *Groups.* 3 (40, 58 and 15 reefs), stable (ARI 0.77). Coherence 44 %,
+  55 % and 49 % vs distance 28 %, 58 % and 37 %.
+- *Cores* (co-assignment averaged over γ 1.2–1.4; 5 or more reefs).
+  - A 10-reef Direction Islands–Kedge core (8 % vs 4 %).
+  - An 11-reef Martin–Cairns Reef inner-shelf core (48 % vs 19 %).
+  - A 9-reef Osterlund core (39 % vs 31 %).
+- *Site-level check of the Martin–Cairns core.* At site level it splits:
+  - Martin, Low Wooded and Three Islands join the northern group (2).
+  - Boulder, Egret, Bee, Gubbins, Hope Islands, Rosser and Cairns Reef join
+    the southern group (4) and Core E.
+- *What holds up.* The 110 km "corridor" partly comes from summing sites into
+  reefs. The southern inner-shelf zone is robust at both levels.
+- *Jacobi split.* The coarsest split gives 4 groups.
+
+**Reading.**
+- The matrix supports four broad site groups. Reefs stay whole within them
+  without being forced.
+- One robust, current-driven retention zone stands out: southern
+  inner/mid-shelf, Osterlund to Cairns Reef and Hope Islands.
+- Finer structure elsewhere is proximity, weak or not reproducible.
+- Report as a visual with these metrics, not as management units.
+
+**COTS link (the pilot's success criterion).** 2024–26 dives were matched to
+the nearest site on the same reef (3,302 of 3,304 within 500 m; 28 reefs, 46
+reef-years with both outcomes and a held-out habitat score). Within
+reef-year AUC for CPUE ≥ 0.02:
+
+| Score | AUC (95 % CI) |
+|---|---|
+| Off-reef supply, outbreak-weighted | 0.64 (0.56–0.71) |
+| Off-reef supply, constant density | 0.64 (0.56–0.71) |
+| Distance-only control | 0.58 (0.47–0.71) |
+| Own-reef supply | 0.66 (0.58–0.73) |
+| Habitat (held-out site) | 0.63 (0.59–0.67) |
+| Site area | 0.49 |
+
+- Hydrodynamic minus control is +0.06 (−0.04 to +0.19). Hydrodynamic minus
+  habitat is +0.01 (−0.07 to +0.08). Results for CPUE > 0.04 are similar
+  (0.60 vs 0.56; habitat 0.60).
+- For 2016–23 dives the control beats the hydrodynamic matrix (−0.11, CI −0.15
+  to −0.01; 14 reefs).
+- At reef level, towed density in 2024–26 correlates more with distance-only
+  supply (ρ 0.34) than with hydrodynamic supply (ρ 0.18; edge-adjusted 0.21);
+  n = 50, spatially autocorrelated.
+- Supply ranks dives above random, but this one-season matrix does not beat
+  geometry. That falls short of the bar set in October: beat the distance
+  kernel, and a forward within-reef AUC of about 0.71 with history and
+  habitat.
+- The deployed habitat layer is not a fair comparison here: it was fitted on
+  these dives and gives 0.74 in-sample.
+
+**Still to ask Owen.**
+- Per-source mass balance by boundary (north, south, east): this would
+  replace the kernel extrapolation of edge loss.
+- The 120 per-release matrices, for variability (replacing the lognormal
+  noise in the stability test) and for H2 in
+  `upstream/connectivity_lizard/ANALYSIS_PLAN.md`.
+- Whether the larval concentration maps (23 October, 26) and this matrix share
+  releases.

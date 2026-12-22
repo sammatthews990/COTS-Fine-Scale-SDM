@@ -1,0 +1,4 @@
+"partition","clusters","reefs_assigned","median_reefs","infomap_modules_hydro","infomap_modules_distance","modularity","modularity_distance","coherence","coherence_edge_adj","coherence_same_partition_distance","ari_with_distance_partition","ari_perturbed_median","distance_only_cores","distance_only_core_reefs"
+"groups (Louvain, gamma 1)",3,113,40,1,1,0.189837767076195,0.142345540198581,0.504016743503479,0.313013654645536,0.443045937958405,0.0992154514582416,0.770104343322394,NA,NA
+"consensus cores (gamma 1.2, 1.3, 1.4)",3,30,10,1,1,NA,NA,0.318307719768913,0.135053800850309,0.173684695345646,NA,NA,3,45
+"Jacobi et al. 2012 (coarsest split)",4,113,20.5,1,1,0.145523832302272,NA,0.61177611784096,0.311680586542403,0.530030530892066,NA,NA,NA,NA

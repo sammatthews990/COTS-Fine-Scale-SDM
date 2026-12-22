@@ -1,0 +1,3 @@
+"partition","clusters","sites_assigned","reefs_touched","coherence","coherence_same_partition_distance","ari_perturbed_median","ari_with_distance_partition","ari_with_reef_level_groups","reefs_split","distance_only_cores"
+"site groups (Louvain, gamma 1)",4,2895,113,0.449966657926223,0.420948217357747,0.658945910558774,0.352676853639128,0.417859746070605,6,NA
+"site cores (gamma 1.4, 1.6, 1.8)",5,1612,70,0.352972154621268,0.317210403671017,NA,NA,NA,NA,9

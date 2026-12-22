@@ -1,0 +1,37 @@
+"period","outcome","score","label","dives","positives","reef_years","reefs","auc","lo","hi"
+"2024-26 (2022-23 cohort adult)","problematic","supply_off_pop","Off-reef supply (population-weighted)",1734,1398,46,28,0.641176470588235,0.55968528529637,0.711917144421446
+"2024-26 (2022-23 cohort adult)","problematic","supply_off_const","Off-reef supply (constant density)",1734,1398,46,28,0.63940836450187,0.557941850093389,0.707683339904253
+"2024-26 (2022-23 cohort adult)","problematic","supply_off_pop_null","Distance-only control",1734,1398,46,28,0.584529071744305,0.468558677490296,0.71269701135586
+"2024-26 (2022-23 cohort adult)","problematic","supply_own_pop","Own-reef supply",1734,1398,46,28,0.660625637538252,0.583501371159558,0.731308608484265
+"2024-26 (2022-23 cohort adult)","problematic","local_retention","Site local retention",1734,1398,46,28,0.581672900374022,0.520557516625436,0.661977801019356
+"2024-26 (2022-23 cohort adult)","problematic","area_m2","Site area (nuisance)",1734,1398,46,28,0.492383543012581,0.433330558202196,0.567641983114865
+"2024-26 (2022-23 cohort adult)","problematic","habitat","Habitat (held-out site)",1734,1398,46,28,0.630941856511391,0.586172384992311,0.669349722218997
+"2024-26 (2022-23 cohort adult)","problematic","supply_off_pop - supply_off_pop_null","Difference: supply minus Distance-only control",1734,1398,46,28,0.0566473988439307,-0.0449385220319497,0.185255426086589
+"2024-26 (2022-23 cohort adult)","problematic","supply_off_pop - habitat","Difference: supply minus Habitat (held-out site)",1734,1398,46,28,0.0102346140768447,-0.0705340503534903,0.0782300926730307
+"2024-26 (2022-23 cohort adult)","high","supply_off_pop","Off-reef supply (population-weighted)",1899,1220,49,26,0.601569279722303,0.549575391753013,0.638300011249409
+"2024-26 (2022-23 cohort adult)","high","supply_off_const","Off-reef supply (constant density)",1899,1220,49,26,0.600050621926526,0.546498122421158,0.636602295605279
+"2024-26 (2022-23 cohort adult)","high","supply_off_pop_null","Distance-only control",1899,1220,49,26,0.560167775527914,0.490451667945455,0.6325515906388
+"2024-26 (2022-23 cohort adult)","high","supply_own_pop","Own-reef supply",1899,1220,49,26,0.626084755568412,0.5873066136128,0.656725653523589
+"2024-26 (2022-23 cohort adult)","high","local_retention","Site local retention",1899,1220,49,26,0.551562048018513,0.51319456115604,0.587837978123339
+"2024-26 (2022-23 cohort adult)","high","area_m2","Site area (nuisance)",1899,1220,49,26,0.459755568411918,0.425455946013476,0.515654709304553
+"2024-26 (2022-23 cohort adult)","high","habitat","Habitat (held-out site)",1899,1220,49,26,0.59741105004339,0.539099710748291,0.631322819518538
+"2024-26 (2022-23 cohort adult)","high","supply_off_pop - supply_off_pop_null","Difference: supply minus Distance-only control",1899,1220,49,26,0.0414015041943882,-0.0253011550110149,0.102188900110438
+"2024-26 (2022-23 cohort adult)","high","supply_off_pop - habitat","Difference: supply minus Habitat (held-out site)",1899,1220,49,26,0.00415822967891233,-0.0359540141434261,0.0432466300398427
+"2016-23 (earlier)","problematic","supply_off_pop","Off-reef supply (population-weighted)",551,319,27,14,0.613672217353199,0.492130046088369,0.66656233070687
+"2016-23 (earlier)","problematic","supply_off_const","Off-reef supply (constant density)",551,319,27,14,0.615074496056091,0.496672538778936,0.666584628756198
+"2016-23 (earlier)","problematic","supply_off_pop_null","Distance-only control",551,319,27,14,0.719193689745837,0.555398699619591,0.813673617850668
+"2016-23 (earlier)","problematic","supply_own_pop","Own-reef supply",551,319,27,14,0.671691498685364,0.490748705548198,0.759314278884251
+"2016-23 (earlier)","problematic","local_retention","Site local retention",551,319,27,14,0.728483786152498,0.565047479452684,0.798932336809181
+"2016-23 (earlier)","problematic","area_m2","Site area (nuisance)",551,319,27,14,0.672918492550394,0.575217731437516,0.706399779392175
+"2016-23 (earlier)","problematic","habitat","Habitat (held-out site)",551,319,27,14,0.660035056967572,0.490048076923077,0.735423314891394
+"2016-23 (earlier)","problematic","supply_off_pop - supply_off_pop_null","Difference: supply minus Distance-only control",551,319,27,14,-0.105521472392638,-0.154691154844324,-0.0106776061410928
+"2016-23 (earlier)","problematic","supply_off_pop - habitat","Difference: supply minus Habitat (held-out site)",551,319,27,14,-0.0463628396143733,-0.088183051084746,0.0369737422220743
+"2016-23 (earlier)","high","supply_off_pop","Off-reef supply (population-weighted)",481,188,18,9,0.594095303867403,0.516161524839338,0.644302442135718
+"2016-23 (earlier)","high","supply_off_const","Off-reef supply (constant density)",481,188,18,9,0.594095303867403,0.516161524839338,0.644302442135718
+"2016-23 (earlier)","high","supply_off_pop_null","Distance-only control",481,188,18,9,0.751726519337017,0.566690652931374,0.820570564550477
+"2016-23 (earlier)","high","supply_own_pop","Own-reef supply",481,188,18,9,0.678694751381215,0.526107497268928,0.729232055610322
+"2016-23 (earlier)","high","local_retention","Site local retention",481,188,18,9,0.749654696132597,0.599573421230618,0.804198596640971
+"2016-23 (earlier)","high","area_m2","Site area (nuisance)",481,188,18,9,0.705455801104972,0.60557924735847,0.739381249635437
+"2016-23 (earlier)","high","habitat","Habitat (held-out site)",481,188,18,9,0.671184392265193,0.53318523158723,0.705948536815208
+"2016-23 (earlier)","high","supply_off_pop - supply_off_pop_null","Difference: supply minus Distance-only control",481,188,18,9,-0.157631215469613,-0.231487735617143,-0.00347069832689829
+"2016-23 (earlier)","high","supply_off_pop - habitat","Difference: supply minus Habitat (held-out site)",481,188,18,9,-0.0770890883977901,-0.13602919396907,0.0339708221783037
